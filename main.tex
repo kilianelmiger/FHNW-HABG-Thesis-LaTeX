@@ -26,6 +26,7 @@
 \newtoggle{showaids}          \settoggle{showaids}{false}         % Anhang «Verwendete Hilfsmittel»
 \newtoggle{showcomments}      \settoggle{showcomments}{true}      % Kommentarbefehle sichtbar, für die Abgabe auf false
 \newtoggle{draftmode}         \settoggle{draftmode}{false}        % Entwurfsmodus, Einstellungen in preamble/draft.tex, für die Abgabe auf false
+\newtoggle{smallimages}       \settoggle{smallimages}{false}      % verkleinerte Kopien grosser Bilder, braucht Python 3 und Pillow, siehe README
 
 % --------------------------------------------------------------- Präambel
 \input{metadata}
@@ -37,6 +38,8 @@
 \input{preamble/macros}
 \input{preamble/comments}
 \input{frontmatter/abkuerzungen} % Einträge, das Verzeichnis folgt unten
+
+\input{preamble/smallimages} % verkleinerte Kopien grosser Bilder, wirkt nur mit dem Schalter smallimages
 
 \begin{document}
 

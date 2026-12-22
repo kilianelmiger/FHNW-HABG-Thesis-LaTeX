@@ -1,0 +1,128 @@
+% !TeX root = ../main.tex
+% Schalter smallimages: verkleinerte Kopien grosser Bilder einbetten.
+% Ein- und ausgeschaltet wird er in main.tex. Hier nichts ändern.
+%
+% How it works (code comments in English):
+% - graphicx reads every image from the original. Size, scale and layout are
+%   therefore exactly the same as with smallimages set to false.
+% - Only when embedding a PNG or JPG, a copy from build/klein/ replaces the
+%   original, forced to the original's natural size. The copy is taken only if
+%   its stamp in build/klein/stand.tex matches: size and MD5 of the original and
+%   MD5 of the copy. Otherwise the original is embedded.
+% - Uses with trim, clip, viewport, angle and the like always embed the original.
+% - Every use is written to build/<jobname>.smallimages. tools/bilder_verkleinern.py
+%   reads that file, writes the copies and the stamps. latexmk calls it, see .latexmkrc.
+\iftoggle{smallimages}{}{\endinput}
+\makeatletter
+\let\smallimages@missing\relax
+\ifx\pdfmdfivesum\@undefined \def\smallimages@missing{\string\pdfmdfivesum}\fi
+\@for\smallimages@cs:=pdfmatch,pdflastmatch,Gin@setfile,Ginclude@png,Ginclude@jpg,Ginclude@@pdftex,GPT@setup@scale,KV@Gin@angle\do{%
+  \@ifundefined{\smallimages@cs}{\edef\smallimages@missing{\expandafter\string\csname\smallimages@cs\endcsname}}{}}
+\ifx\smallimages@missing\relax\else
+  \@latex@warning@no@line{smallimages: \smallimages@missing\space fehlt, die Bilder bleiben in voller Grösse}%
+  \makeatother \endinput \fi
+
+\typeout{smallimages: on}% .latexmkrc looks for this line
+
+% Register the script as a dependency, so that latexmk reruns after a change of its settings.
+\newread\smallimages@in
+\immediate\openin\smallimages@in=tools/bilder_verkleinern.py\relax
+\immediate\closein\smallimages@in
+
+% Stamps written by the script, one per line: key (MD5 of the file name as LaTeX
+% uses it), size and MD5 of the original, MD5 of the copy. The file is read as
+% plain characters and never executed. Lines of any other form are ignored, the
+% original is embedded then.
+\def\smallimages@strip#1->#2\relax{#2}
+\def\smallimages@match#1{\expandafter\smallimages@strip\pdflastmatch#1\relax}
+\begingroup
+\endlinechar\m@ne
+\immediate\openin\smallimages@in=build/klein/stand.tex\relax
+\ifeof\smallimages@in\else
+  \loop
+    \readline\smallimages@in to\smallimages@line
+    \ifnum\pdfmatch{^([0-9A-F]{32}) ([0-9]+) ([0-9A-F]{32}) ([0-9A-F]{32})$}{\smallimages@line}=\@ne
+      \expandafter\xdef\csname smallimages@s@\smallimages@match1\endcsname
+        {{\smallimages@match2}{\smallimages@match3}{\smallimages@match4}}%
+    \fi
+  \unless\ifeof\smallimages@in
+  \repeat
+\fi
+\immediate\closein\smallimages@in
+\endgroup
+
+% One line per use: kind, requested width and height, file name.
+\newwrite\smallimages@out
+\immediate\openout\smallimages@out=\jobname.smallimages\relax
+\def\smallimages@record#1#2{%
+  \immediate\write\smallimages@out{#1 \the\Gin@req@width\space\the\Gin@req@height\space#2}}
+
+% Draft frames: graphicx does not embed anything, only note the use.
+\let\smallimages@setfile\Gin@setfile
+\def\Gin@setfile#1#2#3{%
+  \ifGin@draft \edef\@tempa{#3}\smallimages@record{draft}{\@tempa}\fi
+  \smallimages@setfile{#1}{#2}{#3}}
+
+% Rotated uses: with angle before width the size known at embedding is not the final one.
+\newif\ifsmallimages@rotated
+\let\smallimages@angle\KV@Gin@angle
+\def\KV@Gin@angle#1{\smallimages@rotatedtrue\smallimages@angle{#1}}
+
+\newif\ifsmallimages@ok
+\let\smallimages@include@png\Ginclude@png
+\let\smallimages@include@jpg\Ginclude@jpg
+\def\Ginclude@png{\smallimages@include\smallimages@include@png}
+\def\Ginclude@jpg{\smallimages@include\smallimages@include@jpg}
+
+\def\smallimages@include#1#2{% #1 original include command, #2 file name
+  \edef\smallimages@name{#2}%
+  \smallimages@okfalse
+  \ifGin@bbox \smallimages@record{bbox}{\smallimages@name}%
+  \else\ifGin@clip \smallimages@record{skip}{\smallimages@name}%
+  \else\ifx\Gin@viewport@code\relax
+    \ifsmallimages@rotated \smallimages@record{rot}{\smallimages@name}%
+    \else\ifx\Gin@attr@hash\@empty
+      \smallimages@record{use}{\smallimages@name}%
+      \smallimages@check
+    \else \smallimages@record{attr}{\smallimages@name}%
+    \fi\fi
+  \else \smallimages@record{skip}{\smallimages@name}%
+  \fi\fi\fi
+  \ifsmallimages@ok \smallimages@embed \else #1{#2}\fi}
+
+% Result per file is computed once per run.
+\def\smallimages@check{%
+  \edef\smallimages@key{\pdfmdfivesum{\smallimages@name}}%
+  \@ifundefined{smallimages@r@\smallimages@key}{%
+    \global\expandafter\let\csname smallimages@r@\smallimages@key\endcsname\@secondoftwo
+    \@ifundefined{smallimages@s@\smallimages@key}{}{%
+      \expandafter\expandafter\expandafter\smallimages@compare
+        \csname smallimages@s@\smallimages@key\endcsname}%
+  }{}%
+  \csname smallimages@r@\smallimages@key\endcsname\smallimages@oktrue\relax}
+\def\smallimages@compare#1#2#3{% size and MD5 of the original, MD5 of the copy (compared as strings)
+  \edef\@tempa{\pdffilesize{\smallimages@name}}\edef\@tempb{\detokenize{#1}}%
+  \ifx\@tempa\@tempb
+    \edef\@tempa{\pdfmdfivesum file{\smallimages@name}}\edef\@tempb{\detokenize{#2}}%
+    \ifx\@tempa\@tempb
+      \edef\@tempa{\pdfmdfivesum file{build/klein/\smallimages@name}}\edef\@tempb{\detokenize{#3}}%
+      \ifx\@tempa\@tempb
+        \global\expandafter\let\csname smallimages@r@\smallimages@key\endcsname\@firstoftwo
+      \fi
+    \fi
+  \fi}
+
+% Embed the copy with exactly the natural size graphicx read from the original.
+\def\smallimages@embed{%
+  \@ifundefined{smallimages@x@\smallimages@key}{%
+    \pdfximage
+      width \csname\smallimages@name\space width\endcsname
+      height \csname\smallimages@name\space height\endcsname
+      {build/klein/\smallimages@name}%
+    \expandafter\xdef\csname smallimages@x@\smallimages@key\endcsname
+      {\pdfrefximage\the\pdflastximage}%
+  }{}%
+  \GPT@setup@scale
+  \PackageInfo{smallimages}{\smallimages@name\space embedded from build/klein/}%
+  \Ginclude@@pdftex{\csname smallimages@x@\smallimages@key\endcsname}}
+\makeatother
