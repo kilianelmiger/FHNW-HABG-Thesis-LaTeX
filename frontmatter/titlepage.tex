@@ -1,0 +1,27 @@
+% !TeX root = ../main.tex
+% Titelseite. Alle Angaben kommen aus metadata.tex.
+\thispagestyle{empty}
+\begingroup
+\setparsizes{0pt}{0pt}{0pt plus 1fil}\selectfont % kein Absatzabstand, Zeilen bis zum Rand erlaubt
+\newlength{\logooffset}
+\setlength{\logooffset}{\dimexpr11mm-\sidemargin\relax} % Logos 11 mm vom Blattrand
+\hspace*{\logooffset}\includegraphics[height=1cm]{\schoollogo}\hfill
+\iftoggle{showmselogo}{\includegraphics[height=1cm]{figures/logos/mse}}{}\hspace*{\logooffset}\par
+
+\vspace*{2.1cm}
+\RaggedRight
+{\setstretch{1}\Large \thesistype\par\vspace{1mm}\studyprogram\par}
+
+\vspace*{5cm}
+\iftoggle{showsubtitle}{{\LARGE \thesissubtitle\par}\vspace*{0.4\baselineskip}}{}
+{\setstretch{1}\raggedright\huge\bfseries \thesistitle\par} % ohne Silbentrennung
+
+\vfill
+{\Large
+\begin{tabular}{@{}p{4cm}@{}l@{}}
+  \roleauthor:      & \authorname \\
+  \labelsubmission: & \submissionplace, \submissiondate \\
+\end{tabular}\par}
+\vspace*{1.5cm}
+\endgroup
+\clearpage

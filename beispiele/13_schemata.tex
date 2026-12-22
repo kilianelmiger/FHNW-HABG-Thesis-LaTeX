@@ -1,0 +1,281 @@
+% !TeX root = ../beispiele.tex
+\renewcommand{\beispieldatei}{beispiele/13_schemata.tex}
+\chapter{Schemata und Skizzen}
+\label{ch:schemata}
+
+TikZ zeichnet Schemata, Skizzen und Netze direkt im Dokument, in derselben Schrift wie der Text. Die Elemente werden mit Namen angesprochen, nicht nur mit Koordinaten. Für Diagramme aus Daten siehe \cref{ch:diagramme}.
+
+\section{Ablaufdiagramm}
+
+Ein Ablaufdiagramm zeigt die Schritte eines Verfahrens. Jeder Schritt ist ein Knoten (\befehl{node}), jede Verbindung ein Pfeil (\befehl{draw}). Der erste Knoten steht frei, alle anderen richten sich mit \texttt{below=of} oder \texttt{right=of} nach einem Nachbarn. Einfügen und Verschieben geht damit ohne Koordinaten.
+
+\ergebnis[8cm]
+% >>> diaablauf
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      node distance=8mm and 18mm,
+      schritt/.style={draw, rounded corners, align=center,
+                      minimum width=34mm, minimum height=9mm},
+      frage/.style={draw, diamond, aspect=2, align=center, inner sep=1pt},
+      pfeil/.style={-{Stealth}, thick}
+    ]
+    \node[schritt]                     (messen)    {Messen};
+    \node[schritt, below=of messen]    (auswerten) {Auswerten};
+    \node[frage,   below=of auswerten] (pruefen)   {Resultat\\plausibel?};
+    \node[schritt, below=of pruefen]   (bericht)   {Bericht schreiben};
+    \node[schritt, right=of pruefen]   (ursache)   {Ursache suchen};
+
+    \draw[pfeil] (messen)    -- (auswerten);
+    \draw[pfeil] (auswerten) -- (pruefen);
+    \draw[pfeil] (pruefen)   -- node[right] {ja}   (bericht);
+    \draw[pfeil] (pruefen)   -- node[above] {nein} (ursache);
+    \draw[pfeil] (ursache)   |- (messen); % zuerst senkrecht, dann waagrecht
+  \end{tikzpicture}
+  \caption{Ablauf mit Entscheidung}
+  \label{fig:ablauf}
+\end{figure}
+% <<< diaablauf
+\quelltext{diaablauf}
+
+\paket{\texttt{tikz}, auskommentiert. Zusätzlich ergänzen: \befehl{usetikzlibrary\{babel, positioning, shapes.geometric, arrows.meta\}}. Die Bibliothek \texttt{babel} verhindert Fehler mit dem Anführungszeichen \texttt{\textquotedbl}, das im deutschen Text eine Sonderfunktion hat.}
+
+\section{Blockdiagramm mit Gruppe}
+
+Ein Blockdiagramm zeigt, aus welchen Teilen ein System besteht und wie die Daten fliessen. Die Bibliothek \texttt{fit} legt einen Rahmen genau um mehrere Knoten. \texttt{on background layer} zeichnet ihn hinter die Knoten, damit seine Füllung nichts verdeckt.
+
+\ergebnis[7cm]
+% >>> schemablock
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      node distance=5mm and 14mm,
+      block/.style={draw, fill=white, align=center,
+                    minimum width=26mm, minimum height=8mm},
+      pfeil/.style={-{Stealth}, thick}
+    ]
+    \node[block]                    (tachy)  {Tachymeter};
+    \node[block, below=of tachy]    (gnss)   {GNSS-Empfänger};
+    \node[block, below=of gnss]     (neig)   {Neigungssensor};
+    \node[block, right=of gnss]     (logger) {Datenlogger};
+    \node[block, right=of logger]   (server) {Server};
+    \node[block, right=of server]   (alarm)  {Auswertung\\und Alarm};
+
+    \begin{scope}[on background layer]
+      \node[draw, dashed, fill=blue!8, rounded corners, inner sep=3mm,
+            fit=(tachy) (neig) (logger), label=above:Messstation] {};
+    \end{scope}
+
+    \foreach \sensor in {tachy, gnss, neig}
+      \draw[pfeil] (\sensor.east) -- (logger.west);
+    \draw[pfeil] (logger) -- node[above, font=\footnotesize] {Funk} (server);
+    \draw[pfeil] (server) -- (alarm);
+  \end{tikzpicture}
+  \caption{Aufbau einer automatischen Überwachung}
+  \label{fig:block}
+\end{figure}
+% <<< schemablock
+\quelltext{schemablock}
+
+\paket{\texttt{tikz}, dazu \befehl{usetikzlibrary\{fit, backgrounds\}} und die Bibliotheken des Ablaufdiagramms.}
+
+\section{Zeitstrahl}
+
+Ein Zeitstrahl ordnet Ereignisse auf einer Achse an. \befehl{foreach} geht eine Liste durch und zeichnet für jeden Eintrag einen Punkt, einen Strich und eine Beschriftung. Die Beschriftungen wechseln zwischen zwei Höhen, damit sie sich nicht überlappen. Ein neues Ereignis ist ein Eintrag mehr in der Liste.
+
+\ergebnis[6cm]
+% >>> schemazeit
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=11mm]
+    \draw[thick, -{Stealth}] (0,0) -- (13,0);
+    \foreach \x in {0,...,12}
+      \draw (\x,-0.1) -- (\x,0.1);
+    \foreach \x/\jahr in {0/2014, 4/2018, 8/2022, 12/2026}
+      \node[below=2mm, font=\small] at (\x,0) {\jahr};
+
+    \foreach \x/\text/\hoehe in {
+        1/Nullmessung/3, 3/{1. Folgemessung}/11,
+        6/{Neubau Nachbarparzelle}/3, 8/{2. Folgemessung}/11,
+        10/{Sanierung Stützmauer}/3, 12/{3. Folgemessung}/11} {
+      \draw[gray] (\x,0) -- (\x,\hoehe mm);
+      \fill (\x,0) circle (2pt);
+      \node[above, align=center, text width=30mm, font=\footnotesize]
+        at (\x,\hoehe mm) {\text};
+    }
+  \end{tikzpicture}
+  \caption{Messungen und Ereignisse an einer Stützmauer (erfunden)}
+  \label{fig:zeitstrahl}
+\end{figure}
+% <<< schemazeit
+\quelltext{schemazeit}
+
+\paket{\texttt{tikz}, dazu \befehl{usetikzlibrary\{arrows.meta\}}.}
+
+\section{Terminplan als Gantt-Diagramm}
+
+\texttt{pgfgantt} zeichnet einen Terminplan mit Balken für Arbeiten, Rauten für Meilensteine und Pfeilen für Abhängigkeiten. Die Zeit zählt hier in Wochen, so bleibt der Plan unabhängig vom Kalender. \texttt{name} gibt einem Element einen Namen, auf den sich \befehl{ganttlink} bezieht.
+
+\ergebnis[7cm]
+% >>> schemagantt
+\begin{figure}[htbp]
+  \centering
+  \begin{ganttchart}[
+      hgrid, vgrid,
+      x unit=8mm, y unit chart=6mm, y unit title=6mm,
+      title label font=\small, bar label font=\small,
+      group label font=\small\bfseries, milestone label font=\small\itshape,
+      bar/.append style={fill=blue!30},
+      group/.append style={fill=black!60},
+      milestone/.append style={fill=orange}
+    ]{1}{12}
+    \gantttitle{Woche}{12} \\
+    \gantttitlelist{1,...,12}{1} \\
+    \ganttgroup{Feld}{1}{6} \\
+    \ganttbar{Erkundung}{1}{2} \\
+    \ganttbar[name=messung]{Messung}{3}{6} \\
+    \ganttmilestone{Daten vollständig}{6} \\
+    \ganttgroup{Büro}{7}{12} \\
+    \ganttbar[name=auswertung]{Auswertung}{7}{9} \\
+    \ganttbar{Bericht}{9}{12}
+    \ganttlink{messung}{auswertung}
+  \end{ganttchart}
+  \caption{Terminplan einer Messkampagne}
+  \label{fig:gantt}
+\end{figure}
+% <<< schemagantt
+\quelltext{schemagantt}
+
+\paket{Ergänzen: \befehl{usepackage\{pgfgantt\}}. Es lädt \texttt{tikz} selbst.}
+
+\section{Baum}
+
+\texttt{forest} setzt Bäume aus einer Klammerschreibweise: Jedes Paar eckiger Klammern ist ein Knoten, seine Kinder stehen darin. Der Stil \texttt{forked edges} aus der Bibliothek \texttt{edges} verbindet die Knoten rechtwinklig wie in einem Organigramm. Einen Ordnerbaum zeigt \cref{fig:baum}.
+
+\ergebnis[6cm]
+% >>> schemabaum
+\begin{figure}[htbp]
+  \centering
+  \begin{forest}
+    for tree={draw, rounded corners, align=center, font=\footnotesize,
+              inner sep=2pt, l sep=7mm, s sep=3mm},
+    forked edges
+    [Bericht, fill=blue!15
+      [Einleitung]
+      [Grundlagen [Theorie] [Messsystem]]
+      [Methodik [Messung] [Auswertung]]
+      [Resultate]
+      [Diskussion]
+    ]
+  \end{forest}
+  \caption{Gliederung eines Berichts als Baum}
+  \label{fig:gliederung}
+\end{figure}
+% <<< schemabaum
+\quelltext{schemabaum}
+
+\paket{Ergänzen: \befehl{usepackage[edges]\{forest\}}.}
+
+\section{Skizze mit Beschriftung}
+
+Kleine geometrische Skizzen erklären Bezeichnungen oft besser als ein Satz. Zuerst werden die Punkte mit \befehl{coordinate} benannt, danach verbunden und beschriftet. Der Winkelbogen richtet sich nach drei Punkten, der Scheitel steht in der Mitte.
+
+\ergebnis[6cm]
+% >>> diaskizze
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.1]
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (6,0);
+    \coordinate (C) at (6,2.5);
+
+    \draw[thick] (A) -- node[below] {$e$}
+                 (B) -- node[right] {$\Delta h$}
+                 (C) -- node[above, sloped] {Schrägstrecke $s$} cycle;
+    \pic[draw, "$\alpha$", angle radius=14mm, angle eccentricity=1.15]
+      {angle = B--A--C};
+
+    \fill (A) circle (1.5pt) node[left]  {Standpunkt};
+    \fill (C) circle (1.5pt) node[right] {Zielpunkt};
+  \end{tikzpicture}
+  \caption{Schrägstrecke, Horizontaldistanz und Höhenunterschied}
+  \label{fig:skizze}
+\end{figure}
+% <<< diaskizze
+\quelltext{diaskizze}
+
+\paket{\texttt{tikz}, auskommentiert. Zusätzlich ergänzen: \befehl{usetikzlibrary\{babel, angles, quotes\}}.}
+
+\section{Koordinatensystem mit Winkeln}
+
+Im Beispiel zeigt die N-Achse nach oben, die E-Achse nach rechts, und der Richtungswinkel zählt ab Norden im Uhrzeigersinn. \texttt{angle} zeichnet einen Bogen zwischen der ersten und der dritten Richtung. Wie das Ergebnis zeigt, beginnt er bei der ersten Richtung und läuft gegen den Uhrzeigersinn zur dritten. Für den Richtungswinkel steht deshalb der Zielpunkt zuerst, und die Pfeilspitze sitzt am Anfang des Bogens. \texttt{right angle} markiert den rechten Winkel.
+
+\ergebnis[8cm]
+% >>> schemawinkel
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=0.9]
+    \draw[-{Stealth}] (0,0) -- (7,0) node[right] {E};
+    \draw[-{Stealth}] (0,0) -- (0,5.5) node[above] {N};
+
+    \coordinate (A) at (1,1);
+    \coordinate (B) at (5.5,4);
+    \coordinate (C) at (5.5,1);
+    \coordinate (N) at (1,4.8);
+
+    \draw[dashed] (A) -- (N);
+    \draw (A) -- node[below] {$\Delta E$} (C)
+              -- node[right] {$\Delta N$} (B);
+    \draw[thick] (A) -- node[above left] {$s$} (B);
+    \pic[draw, {Stealth}-, "$t_{AB}$", angle radius=15mm, % Pfeil am Anfang
+         angle eccentricity=1.3] {angle = B--A--N};
+    \pic[draw, angle radius=3mm] {right angle = A--C--B};
+
+    \fill (A) circle (2pt) node[below left] {$A$};
+    \fill (B) circle (2pt) node[above right] {$B$};
+  \end{tikzpicture}
+  \caption{Richtungswinkel $t_{AB}$ und Koordinatendifferenzen}
+  \label{fig:winkel}
+\end{figure}
+% <<< schemawinkel
+\quelltext{schemawinkel}
+
+\paket{\texttt{tikz}, dazu \befehl{usetikzlibrary\{babel, angles, quotes, arrows.meta\}}.}
+
+\section{Netz aus Punkten}
+
+Ein Messnetz besteht aus Punkten und den Messungen zwischen ihnen. Die Punkte erhalten Namen und je nach Art ein eigenes Zeichen, hier Dreiecke für Fixpunkte und Kreise für Neupunkte. Eine Liste mit \befehl{foreach} zeichnet alle Verbindungen, ohne jede einzeln zu schreiben.
+
+\ergebnis[8cm]
+% >>> schemanetz
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      fix/.style={regular polygon, regular polygon sides=3, draw, thick,
+                  fill=black, inner sep=1.6pt},
+      neu/.style={circle, draw, thick, fill=white, inner sep=2pt},
+      messung/.style={gray}
+    ]
+    \node[fix] (F1) at (0,0)     [label=below left:F1]  {};
+    \node[fix] (F2) at (8,0.5)   [label=below right:F2] {};
+    \node[fix] (F3) at (4.5,5)   [label=above:F3]       {};
+    \node[neu] (P1) at (2.5,1.8) [label=left:P1]        {};
+    \node[neu] (P2) at (5.5,2.2) [label=right:P2]       {};
+    \node[neu] (P3) at (3.8,3.4) [label=left:P3]        {};
+
+    \begin{scope}[on background layer]
+      \foreach \von/\nach in {F1/P1, F1/P2, F2/P2, F2/P1, F3/P3, F3/P2,
+                              P1/P2, P1/P3, P2/P3, F1/F3, F2/F3}
+        \draw[messung] (\von) -- (\nach);
+    \end{scope}
+
+    \node[fix, label=right:Fixpunkt] at (9,4.5) {};
+    \node[neu, label=right:Neupunkt] at (9,3.9) {};
+  \end{tikzpicture}
+  \caption{Messnetz mit Fix- und Neupunkten}
+  \label{fig:netz}
+\end{figure}
+% <<< schemanetz
+\quelltext{schemanetz}
+
+\paket{\texttt{tikz}, dazu \befehl{usetikzlibrary\{shapes.geometric, backgrounds\}}.}

@@ -1,0 +1,23 @@
+% !TeX root = ../beispiele.tex
+\begin{center}
+  {\setstretch{1}\huge\bfseries \thesistitle\par}
+  \vspace{2mm}
+  {\large Ergebnis und Quelltext zum Übernehmen\par}
+\end{center}
+
+Diese Sammlung zeigt, was mit der Vorlage und mit LaTeX möglich ist. Jedes Beispiel besteht aus einer kurzen Erklärung, dem gesetzten Ergebnis, dem Quelltext und einem Hinweis zum nötigen Paket. Die Bildübersicht auf den nächsten Seiten zeigt alle Beispiele auf einen Blick. Ein Klick auf ein Bild führt zum Beispiel. \Cref{ch:wissenschaftlich} fasst zusammen, wobei LaTeX beim wissenschaftlichen Schreiben hilft.
+
+\begin{itemize}
+  \item \textbf{Übernehmen:} Den Quelltext am besten direkt aus den Dateien im Ordner \texttt{beispiele/} kopieren. Dort steht er zwischen den Zeilen \texttt{\% >\/>\/> name} und \texttt{\% <\/<\/< name}. Beim Kopieren aus dem PDF können Einrückungen verloren gehen.
+  \item \textbf{Pakete:} «Bereits geladen» heisst, dass nichts zu tun ist. «Auskommentiert» heisst, dass die Zeile in \texttt{preamble/packages.tex} im Block «Häufig gebraucht» steht und nur das Prozentzeichen davor weg muss. «Ergänzen» heisst, dass die genannte Zeile dort neu einzutragen ist. Alle zusätzlichen Pakete stehen mit Kommentar in \texttt{beispiele/pakete\_beispiele.tex}.
+  \item \textbf{Daten:} Alle Messwerte, Pläne und Bilder sind erfunden oder Platzhalter. Echt sind nur vier Quellen in \cref{ch:zitieren}.
+\end{itemize}
+
+\addchap{Bildübersicht}
+\label{ch:bilduebersicht}
+
+Die Vorschaubilder schneidet LaTeX beim Kompilieren aus dem PDF des vorigen Laufs aus. Sie bleiben deshalb immer aktuell. Die Seitenzahl nennt die Seite mit dem Ergebnis, ein Klick auf das Bild führt zum Anfang des Beispiels.
+
+\bilduebersicht
+
+{\setstretch{1}\tableofcontents}

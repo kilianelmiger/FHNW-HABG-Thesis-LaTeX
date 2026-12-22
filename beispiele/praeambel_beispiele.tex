@@ -1,0 +1,44 @@
+% !TeX root = ../beispiele.tex
+% Einstellungen für einzelne Beispiele, die nach cleveref stehen müssen.
+% In der eigenen Arbeit gehören sie ans Ende von preamble/macros.tex.
+
+% >>> satzpraeambel
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[chapter]   % nummeriert je Kapitel
+\theoremstyle{plain}
+\newtheorem{satz}[definition]{Satz}            % gemeinsame Nummernfolge
+\crefname{definition}{Definition}{Definitionen}
+\crefname{satz}{Satz}{Sätze}
+% <<< satzpraeambel
+
+% >>> algopraeambel
+\floatname{algorithm}{Algorithmus}
+\crefname{algorithm}{Algorithmus}{Algorithmen}
+\algrenewcommand\algorithmicrequire{\textbf{Eingabe:}}
+\algrenewcommand\algorithmicensure{\textbf{Ausgabe:}}
+\algrenewcommand\algorithmicrepeat{\textbf{wiederhole}}
+\algrenewcommand\algorithmicuntil{\textbf{bis}}
+\algrenewcommand\algorithmicreturn{\textbf{Rückgabe}}
+% <<< algopraeambel
+
+% >>> terminalpraeambel
+\lstdefinestyle{terminal}{
+  language={}, numbers=none, columns=fullflexible,
+  basicstyle=\ttfamily\footnotesize\color{white},
+  backgroundcolor=\color{black!80},
+  frame=single, rulecolor=\color{black!80},
+  framesep=3pt, xleftmargin=3pt, xrightmargin=3pt
+}
+% <<< terminalpraeambel
+
+% >>> befehlpraeambel
+\newcommand{\vektor}[1]{\mathbf{#1}}     % Vektoren und Matrizen fett
+\newcommand{\varianz}{\sigma^2}          % Formelzeichen für die Varianz
+\newcommand{\begriff}[1]{\emph{#1}}     % Fachbegriff beim ersten Vorkommen
+% <<< befehlpraeambel
+
+% >>> heatpraeambel
+% \wert{Zahl}: Zelle umso stärker eingefärbt, je grösser die Zahl (0 bis 10)
+\newcommand{\wert}[1]{%
+  \cellcolor{orange!\fpeval{round(#1*6)}!white}\num{#1}}
+% <<< heatpraeambel

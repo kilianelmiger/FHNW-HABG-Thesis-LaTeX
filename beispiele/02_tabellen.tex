@@ -1,0 +1,297 @@
+% !TeX root = ../beispiele.tex
+\renewcommand{\beispieldatei}{beispiele/02_tabellen.tex}
+\chapter{Tabellen}
+\label{ch:tabellen}
+
+Die Anleitung von \texttt{booktabs} rät von senkrechten Linien ab. Die Beispiele kommen deshalb mit drei waagrechten Linien aus. Der Tabellentitel steht in der Vorlage über der Tabelle. Deshalb stehen \befehl{caption} und \befehl{label} innerhalb von \texttt{table} vor dem Tabelleninhalt.
+
+\section{Einfache Tabelle}
+
+Für wenige Spalten mit kurzem Text genügt die Umgebung \texttt{tabular}. Die Buchstaben \texttt{l}, \texttt{c} und \texttt{r} stehen für linksbündige, zentrierte und rechtsbündige Spalten. Mit \texttt{@\{\}} schliessen die Linien bündig mit dem Text ab.
+
+\ergebnis
+% >>> tabeinfach
+\begin{table}[htbp]
+  \centering
+  \caption{Punkte im Beispielnetz}
+  \label{tab:einfach}
+  \begin{tabular}{@{}llr@{}}
+    \toprule
+    Punkt & Art        & Anzahl Messungen \\
+    \midrule
+    P1    & Bolzen     & 12 \\
+    P2    & Bolzen     & 8  \\
+    P3    & Holzpflock & 10 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+% <<< tabeinfach
+\quelltext{tabeinfach}
+
+\paket{\texttt{booktabs}, bereits geladen.}
+
+\section{Zahlen am Dezimalzeichen ausrichten}
+
+Zahlen lassen sich nur vergleichen, wenn die Dezimalzeichen untereinander stehen. Das erledigt die Spaltenart \texttt{S}. Die Angabe \texttt{table-format=3.4} reserviert Platz für drei Stellen vor und vier Stellen nach dem Dezimalzeichen. Text in einer solchen Spalte, zum Beispiel der Spaltenkopf, steht in geschweiften Klammern. Im Quelltext steht hier ein Punkt, \texttt{siunitx} setzt daraus das Dezimalzeichen der Dokumentsprache.
+
+\ergebnis
+% >>> tabzahlen
+\begin{table}[htbp]
+  \centering
+  \caption{Beispielwerte, am Dezimalzeichen ausgerichtet}
+  \label{tab:zahlen}
+  \begin{tabular}{@{}l S[table-format=3.4] S[table-format=-1.1] S[table-format=2.2(1)]@{}}
+    \toprule
+    Punkt & {Strecke (\unit{\metre})} & {Abweichung (\unit{\milli\metre})}
+          & {Temperatur (\unit{\degreeCelsius})} \\
+    \midrule
+    P1 & 104.2375 & -1.2 & 18.42(5) \\
+    P2 &  58.0912 &  0.4 & 18.60(5) \\
+    P3 &   7.5030 &  2.1 &  9.75(8) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+% <<< tabzahlen
+\quelltext{tabzahlen}
+
+\paket{\texttt{siunitx} und \texttt{booktabs}, bereits geladen.}
+
+\section{Verbundene Zellen}
+
+Gehören mehrere Spalten zusammen, erhalten sie mit \befehl{multicolumn} einen gemeinsamen Kopf. Eine kurze Linie mit \befehl{cmidrule} zeigt, wie weit er reicht. \befehl{multirow} verbindet Zellen über mehrere Zeilen.
+
+\ergebnis[5.5cm]
+% >>> tabverbunden
+\begin{table}[htbp]
+  \centering
+  \caption{Beispielwerte mit gruppiertem Kopf}
+  \label{tab:verbunden}
+  \begin{tabular}{@{}ll S[table-format=2.1] S[table-format=2.1]@{}}
+    \toprule
+           &         & \multicolumn{2}{c}{Temperatur (\unit{\degreeCelsius})} \\
+    \cmidrule(l){3-4}
+    Fühler & Ort     & {Morgen} & {Abend} \\
+    \midrule
+    \multirow{2}{*}{A} & Schatten &  8.4 & 14.1 \\
+                       & Sonne    & 10.2 & 17.6 \\
+    \addlinespace
+    \multirow{2}{*}{B} & Schatten &  8.6 & 14.0 \\
+                       & Sonne    & 10.5 & 17.9 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+% <<< tabverbunden
+\quelltext{tabverbunden}
+
+\paket{\texttt{booktabs} ist bereits geladen, \texttt{multirow} ist auskommentiert.}
+
+\section{Breite Tabelle mit Text}
+
+Enthält eine Tabelle ganze Sätze, muss der Text in den Spalten umbrechen. \texttt{tabularx} verteilt die verfügbare Breite auf alle Spalten der Art \texttt{X}. \befehl{RaggedRight} setzt den Text linksbündig. Als Empfehlung: in schmalen Spalten Flattersatz statt Blocksatz. Die Umgebung \texttt{widetable} der Vorlage verhindert eine unnötige Warnung wegen zu langer Zeilen. Was auch so nicht passt, gehört ins Querformat, siehe \cref{sec:querformat}.
+
+\ergebnis[5cm]
+% >>> tabbreit
+\begin{table}[htbp]
+  \caption{Zwei Verfahren im Vergleich}
+  \label{tab:breit}
+  \begin{widetable}
+    \begin{tabularx}{\textwidth}{@{}l
+        >{\RaggedRight\arraybackslash}X
+        >{\RaggedRight\arraybackslash}X@{}}
+      \toprule
+      Verfahren & Stärken & Schwächen \\
+      \midrule
+      Nivellement & Hohe Genauigkeit über kurze Distanzen
+                  & Aufwendig in steilem Gelände \\
+      \addlinespace
+      GNSS        & Keine Sichtverbindung zwischen den Punkten nötig
+                  & Eingeschränkt im Wald und zwischen hohen Gebäuden \\
+      \bottomrule
+    \end{tabularx}
+  \end{widetable}
+\end{table}
+% <<< tabbreit
+\quelltext{tabbreit}
+
+\paket{\texttt{tabularx} und \texttt{ragged2e}, bereits geladen.}
+
+\section{Tabelle über mehrere Seiten}
+
+Eine Tabelle mit \texttt{tabular} bricht nicht über Seiten um. Längere Listen setzt \texttt{longtable} über mehrere Seiten und wiederholt den Kopf. \texttt{longtable} steht ohne die Umgebung \texttt{table} und erlaubt darin keine Gleitobjekte. Der Titel steht wie bei den anderen Tabellen oben und wird, wie im Beispiel der Anleitung, mit \texttt{\textbackslash\textbackslash} abgeschlossen.
+
+\ergebnis
+% >>> tablang
+\begin{longtable}{@{}l S[table-format=2.1] S[table-format=3.3]@{}}
+  \caption{Beispielmessreihe über mehrere Seiten}
+  \label{tab:lang} \\
+  \toprule
+  Messung & {Zeit (\unit{\minute})} & {Höhe (\unit{\metre})} \\
+  \midrule
+  \endfirsthead     % Kopf auf der ersten Seite
+  \toprule
+  Messung & {Zeit (\unit{\minute})} & {Höhe (\unit{\metre})} \\
+  \midrule
+  \endhead          % Kopf auf allen weiteren Seiten
+  \midrule
+  \multicolumn{3}{@{}l@{}}{\small Fortsetzung auf der nächsten Seite} \\
+  \endfoot          % Fuss auf allen Seiten ausser der letzten
+  \bottomrule
+  \endlastfoot      % Fuss auf der letzten Seite
+  M01 &  0.0 & 431.204 \\
+  M02 &  2.5 & 431.206 \\
+  M03 &  5.0 & 431.203 \\
+  M04 &  7.5 & 431.207 \\
+  M05 & 10.0 & 431.205 \\
+  M06 & 12.5 & 431.208 \\
+  M07 & 15.0 & 431.206 \\
+  M08 & 17.5 & 431.209 \\
+  M09 & 20.0 & 431.207 \\
+  M10 & 22.5 & 431.210 \\
+  M11 & 25.0 & 431.208 \\
+  M12 & 27.5 & 431.211 \\
+\end{longtable}
+% <<< tablang
+\quelltext{tablang}
+
+\paket{\texttt{longtable}, bereits geladen.}
+
+\section{Farbige Zeilen}
+
+Abwechselnd gefärbte Zeilen sollen helfen, in einer breiten Tabelle in der richtigen Zeile zu bleiben. \befehl{rowcolors} färbt ab der angegebenen Zeile abwechselnd mit zwei Farben. Die Kopfzeile zählt als erste Zeile und bleibt weiss. Als Empfehlung: nur bei breiten Tabellen einsetzen und helle Töne wählen, damit der Text gut lesbar bleibt.
+
+\ergebnis[7cm]
+% >>> tabfarbig
+\begin{table}[htbp]
+  \centering
+  \caption{Messprotokoll mit gefärbten Zeilen (erfunden)}
+  \label{tab:farbig}
+  \rowcolors{2}{black!7}{white} % ab Zeile 2: ungerade Zeilen grau, gerade weiss
+  \begin{tabular}{@{}lll S[table-format=2.1]@{}}
+    \toprule
+    Datum      & Punkt & Instrument  & {Temperatur (\unit{\degreeCelsius})} \\
+    \midrule
+    03.03.2026 & P1    & Tachymeter  & 6.5  \\
+    03.03.2026 & P2    & Tachymeter  & 7.0  \\
+    04.03.2026 & P3    & GNSS        & 9.8  \\
+    04.03.2026 & P4    & GNSS        & 11.2 \\
+    05.03.2026 & P1    & Nivellement & 4.1  \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+% <<< tabfarbig
+\quelltext{tabfarbig}
+
+\paket{\texttt{xcolor} mit der Option \texttt{table}. In \texttt{preamble/packages.tex} die Zeile zu \befehl{usepackage[table]\{xcolor\}} ändern.}
+
+\section{Tabelle mit Anmerkungen}
+
+Als Empfehlung: Anmerkungen zu einzelnen Werten direkt unter die Tabelle setzen und nicht an das Seitenende. \texttt{threeparttable} setzt sie in der Breite der Tabelle. \befehl{tnote} markiert die Zelle, \texttt{tablenotes} enthält die Erklärungen.
+
+\ergebnis[7cm]
+% >>> tabanmerkung
+\begin{table}[htbp]
+  \centering
+  \caption{Genauigkeit der Instrumente (erfundene Angaben)}
+  \label{tab:anmerkung}
+  \begin{threeparttable}
+    \begin{tabular}{@{}l S[table-format=1.1] S[table-format=1.1]@{}}
+      \toprule
+      Instrument & {Richtung (\unit{\milli\gon})} & {Distanz (\unit{\milli\metre})} \\
+      \midrule
+      Tachymeter A\tnote{a} & 0.3 & 1.0 \\
+      Tachymeter B          & 1.0 & 2.0 \\
+      Laserscanner\tnote{b} & 2.5 & 3.5 \\
+      \bottomrule
+    \end{tabular}
+    \begin{tablenotes}\footnotesize
+      \item[a] Distanz mit Prisma gemessen.
+      \item[b] Werte für eine Distanz von \qty{50}{\metre}.
+    \end{tablenotes}
+  \end{threeparttable}
+\end{table}
+% <<< tabanmerkung
+\quelltext{tabanmerkung}
+
+\paket{Ergänzen: \befehl{usepackage\{threeparttable\}}.}
+
+\section{Gedrehte Spaltenköpfe}
+
+Lange Spaltenköpfe über schmalen Spalten machen eine Tabelle unnötig breit. \befehl{rotatebox} dreht den Text um den angegebenen Winkel. Das passt für Übersichten mit Häkchen oder kurzen Zahlen.
+
+\ergebnis[7cm]
+% >>> tabgedreht
+\begin{table}[htbp]
+  \centering
+  \caption{Eingesetzte Instrumente je Kampagne}
+  \label{tab:gedreht}
+  \begin{tabular}{@{}l *{5}{c}@{}}
+    \toprule
+    Kampagne & \rotatebox{90}{Tachymeter} & \rotatebox{90}{GNSS-Empfänger}
+             & \rotatebox{90}{Nivelliergerät} & \rotatebox{90}{Laserscanner}
+             & \rotatebox{90}{Drohne} \\
+    \midrule
+    Frühling & $\checkmark$ & $\checkmark$ & $\checkmark$ &              &              \\
+    Sommer   & $\checkmark$ &              & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+    Herbst   & $\checkmark$ & $\checkmark$ &              & $\checkmark$ &              \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+% <<< tabgedreht
+\quelltext{tabgedreht}
+
+\paket{\texttt{graphicx} für \befehl{rotatebox} und \texttt{amssymb} für \befehl{checkmark}, beide bereits geladen.}
+
+\section{Nach Wert eingefärbte Zellen}
+
+Eine Tabelle, deren Zellen nach dem Wert eingefärbt sind, zeigt Muster auf einen Blick, zum Beispiel wo und wann die grössten Setzungen auftreten. Ein eigener Befehl \befehl{wert} berechnet die Farbstärke aus der Zahl und setzt die Zahl mit \befehl{num}. Er steht einmal in der Präambel.
+
+\quelltext[beispiele/praeambel_beispiele.tex]{heatpraeambel}
+
+\ergebnis[7cm]
+% >>> tabwert
+\begin{table}[htbp]
+  \centering
+  \caption{Setzungen in Millimetern, nach Grösse eingefärbt (erfunden)}
+  \label{tab:wert}
+  \begin{tabular}{@{}l *{4}{c}@{}}
+    \toprule
+    Punkt & März & Juni & September & Dezember \\
+    \midrule
+    P1 & \wert{0.4} & \wert{1.2} & \wert{2.0} & \wert{2.6} \\
+    P2 & \wert{0.8} & \wert{3.1} & \wert{5.4} & \wert{7.2} \\
+    P3 & \wert{1.5} & \wert{4.6} & \wert{8.1} & \wert{9.8} \\
+    P4 & \wert{0.2} & \wert{0.5} & \wert{0.9} & \wert{1.1} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+% <<< tabwert
+\quelltext{tabwert}
+
+\paket{\texttt{xcolor} mit der Option \texttt{table} wie bei den farbigen Zeilen, \texttt{siunitx} für \befehl{num}.}
+
+\section{Tabelle aus einer CSV-Datei}
+
+Liegen die Messwerte als CSV-Datei vor, setzt \texttt{pgfplotstable} die Tabelle direkt daraus. Abschreiben entfällt, und eine korrigierte Datei ergibt beim nächsten Kompilieren eine korrigierte Tabelle. Für jede Spalte lassen sich Titel und Zahlenformat festlegen. Es ist dieselbe Datei wie beim Datenplot in \cref{fig:plot}.
+
+\ergebnis[6cm]
+% >>> tabcsv
+\begin{table}[htbp]
+  \centering
+  \caption{Messreihe, direkt aus der CSV-Datei gesetzt}
+  \label{tab:csv}
+  \pgfplotstabletypeset[
+    col sep=comma,
+    /pgf/number format/use comma,            % Dezimalkomma
+    columns/zeit/.style={column name={Zeit (\unit{\day})}},
+    columns/setzung/.style={column name={Setzung (\unit{\milli\metre})},
+      fixed, fixed zerofill, precision=1},
+    columns/unsicherheit/.style={column name={Unsicherheit (\unit{\milli\metre})},
+      fixed, fixed zerofill, precision=1},
+    every head row/.style={before row=\toprule, after row=\midrule},
+    every last row/.style={after row=\bottomrule},
+  ]{beispiele/daten/beispielmessreihe.csv}
+\end{table}
+% <<< tabcsv
+\quelltext{tabcsv}
+
+\paket{Ergänzen: \befehl{usepackage\{pgfplotstable\}}. Es lädt \texttt{pgfplots} und \texttt{tikz} mit.}

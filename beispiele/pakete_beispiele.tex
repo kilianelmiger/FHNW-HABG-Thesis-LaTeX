@@ -1,0 +1,51 @@
+% !TeX root = ../beispiele.tex
+% Zusätzliche Pakete, die nur die Beispiele brauchen.
+% Für die eigene Arbeit nur die benötigte Zeile nach preamble/packages.tex übernehmen,
+% dort in den Block «Häufig gebraucht».
+
+% Zuerst, weil andere Pakete xcolor laden. Wirkt wie \usepackage[table]{xcolor}:
+% farbige Tabellenzeilen und -zellen. In der eigenen Arbeit die Zeile mit xcolor
+% in preamble/packages.tex so ändern.
+\PassOptionsToPackage{table}{xcolor}
+
+\usepackage{subcaption}     % Teilabbildungen (a), (b)
+\usepackage{multirow}       % Tabellenzellen über mehrere Zeilen
+\usepackage{placeins}       % \FloatBarrier hält Abbildungen beim Beispiel
+\usepackage{pdfpages}       % PDF-Seiten einbinden
+\usepackage{pdflscape}      % Seiten im Querformat, im PDF gedreht angezeigt
+\usepackage{tikz}           % Zeichnungen direkt in LaTeX
+\usetikzlibrary{
+  babel,                    % verträgt sich mit den Kurzbefehlen von babel (")
+  positioning,              % Abstände wie «below=of a»
+  shapes.geometric,         % Raute für Entscheidungen, Dreieck für Punkte
+  arrows.meta,              % Pfeilspitzen
+  angles,                   % Winkelbogen
+  quotes,                   % Beschriftung mit "..."
+  spy,                      % Ausschnittvergrösserung
+  fit,                      % Rahmen um mehrere Knoten
+  calc,                     % Rechnen mit Koordinaten
+  backgrounds,              % Zeichnen hinter die Knoten
+  decorations.pathreplacing,% geschweifte Klammern an Linien
+  patterns                  % Schraffuren
+}
+\usepackage{pgfplots}       % Datenplots, lädt tikz
+\pgfplotsset{compat=1.18}   % festgelegtes Verhalten, unabhängig von neueren Versionen
+\usepgfplotslibrary{
+  statistics,               % Histogramm und Boxplot
+  dateplot,                 % Datum auf der Achse
+  polar                     % Polardiagramm
+}
+\usepackage{pgfplotstable}  % Tabellen aus CSV-Dateien, Ausgleichsgerade
+\usepackage{pgfgantt}       % Zeitplan als Gantt-Diagramm
+\usepackage[edges]{forest}  % Ordnerstruktur und Bäume
+\usepackage{enumitem}       % Form und Abstände von Listen
+\usepackage{tcolorbox}      % farbige Kästen
+\usepackage{marginnote}     % Randnotizen
+\usepackage{multicol}       % mehrspaltige Abschnitte
+\usepackage{wrapfig}        % Text umfliesst ein Bild
+\usepackage{threeparttable} % Tabelle mit Anmerkungen darunter
+\usepackage{mathtools}      % lädt amsmath, hier schon, weil amsthm danach kommen muss
+\usepackage{amsthm}         % Definition, Satz, Beweis. Vor cleveref laden
+\usepackage{algorithm}      % Gleitumgebung für Algorithmen
+\usepackage{algpseudocode}  % Pseudocode (Paket algorithmicx)
+\usepackage{qrcode}         % QR-Code

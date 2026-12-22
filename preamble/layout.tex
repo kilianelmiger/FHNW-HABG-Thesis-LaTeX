@@ -1,0 +1,72 @@
+% !TeX root = ../main.tex
+% Aussehen der Seiten.
+
+% ---------------------------------------------- Werte zum schnellen Ändern
+\newcommand{\sidemargin}{25mm}         % Seitenrand links und rechts
+\newcommand{\chapterabovespace}{31pt}  % Abstand über Kapitelüberschriften
+
+% ------------------------------------------------------------ Seitenränder
+\geometry{left=\sidemargin,right=\sidemargin,top=25mm,bottom=20mm,footskip=10mm}
+\emergencystretch=2em                  % verhindert überlange Zeilen
+
+% ------------------------------------------------------------ Überschriften
+\setkomafont{disposition}{\rmfamily\bfseries}
+\RedeclareSectionCommand[beforeskip=-\chapterabovespace]{chapter}
+\setcounter{secnumdepth}{\subsectionnumdepth} % Nummern bis 1.1.1
+\setcounter{tocdepth}{\subsectiontocdepth}    % drei Ebenen im Inhaltsverzeichnis
+\DeclareTOCStyleEntries[pagenumberwidth=2.4em]{tocline}{chapter,section,subsection,figure,table} % Platz für lange römische Zahlen
+
+% ----------------------------------------------------- Kopf- und Fusszeile
+\clearpairofpagestyles
+\setkomafont{pageheadfoot}{\sffamily\footnotesize}
+\setkomafont{pagehead}{\bfseries}
+\setkomafont{pagination}{}
+\KOMAoptions{headsepline=false,footsepline=true,plainfootsepline=true}
+\automark[chapter]{chapter}
+\ihead*[]{\headmark}
+\ifoot*{\school, \institute}
+\ofoot*{\pagemark}
+
+% ------------------------------------------------------------ Beschriftungen
+\captionsetup{skip=6pt}
+% Tabellentitel stehen über der Tabelle: \caption und \label vor den Tabelleninhalt setzen.
+
+% Tabelle über die volle Textbreite: \begin{widetable} \begin{tabularx}... \end{widetable}
+% parskip=half hält sonst am Absatzende Platz frei und LaTeX meldet zu lange Zeilen.
+\newenvironment{widetable}
+  {\par\parfillskip=0pt plus 1fil\relax\noindent\ignorespaces}
+  {\unskip\par}
+
+% Unnummerierte lange Tabellen erhalten ein eigenes Verweisziel im PDF.
+\AtBeginEnvironment{longtable*}{\renewcommand{\theHtable}{unnumbered.\thepage.\arabic{table}}}
+
+% ------------------------------------------------------------- Seitenzählung
+% Vorspann römisch, Hauptteil arabisch. Der Abspann setzt die römische
+% Zählung des Vorspanns automatisch fort.
+\newcounter{romanpage}
+\newcommand{\startfrontmatter}{\pagenumbering{Roman}}
+\newcommand{\startmainmatter}{%
+  \clearpage
+  \setcounter{romanpage}{\value{page}}%
+  \pagenumbering{arabic}}
+\newcommand{\startbackmatter}{%
+  \clearpage
+  \pagenumbering{Roman}%
+  \setcounter{page}{\value{romanpage}}}
+
+% ------------------------------------------------ Zusammenfassung, Abstract
+% Zuerst die Fassung in der Dokumentsprache, dann (abschaltbar) die andere.
+\newcommand{\printsummaries}{%
+  \langtext{\input{frontmatter/zusammenfassung}}{\input{frontmatter/abstract}}%
+  \iftoggle{showabstract}
+    {\langtext{\input{frontmatter/abstract}}{\input{frontmatter/zusammenfassung}}}
+    {}}
+
+% ------------------------------------------------------------- PDF-Metadaten
+\hypersetup{
+  pdftitle={\thesistitle},
+  pdfauthor={\authorname},
+  pdfsubject={\thesistype, \studyprogram},
+  pdfkeywords={\dockeywords},
+  pdflang={\langtext{de-CH}{en-GB}}
+}

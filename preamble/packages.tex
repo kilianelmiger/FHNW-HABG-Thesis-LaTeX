@@ -1,0 +1,64 @@
+% !TeX root = ../main.tex
+% Pakete, je mit Zweck. Einstellungen stehen in den anderen Dateien von preamble/.
+
+% Sprachwahl aus metadata.tex auswerten: \langtext{Deutsch}{Englisch}
+\makeatletter
+\ifdefstring{\doclanguage}{ngerman}
+  {\let\langtext\@firstoftwo}
+  {\let\langtext\@secondoftwo}
+\makeatother
+
+% ------------------------------------------------------- Schrift und Sprache
+\usepackage[T1]{fontenc}                 % Schriftkodierung mit Umlauten
+\usepackage[ngerman=ngerman-x-latest]{hyphsubst} % neuere deutsche Trennmuster
+\edef\loadbabel{\noexpand\usepackage[ngerman,british,main=\doclanguage]{babel}}
+\loadbabel                               % Sprachumschaltung
+\usepackage{fourier}                     % Utopia mit passender Mathematik
+\usepackage{inconsolata}                 % Schreibmaschinenschrift für Code
+\usepackage{csquotes}                    % Anführungszeichen zur Sprache
+\usepackage{microtype}                   % Randausgleich, ruhigerer Blocksatz
+\usepackage{xurl}                        % Zeilenumbruch in Webadressen
+
+% ------------------------------------------------------------------- Layout
+\usepackage{geometry}                    % Seitenränder
+\usepackage[onehalfspacing]{setspace}    % Zeilenabstand 1.5
+\usepackage[automark]{scrlayer-scrpage}  % Kopf- und Fusszeile
+
+% -------------------------------------------------------- Formeln, Einheiten
+\usepackage{mathtools}                   % Formelumgebungen, lädt amsmath
+\usepackage{amssymb}                     % zusätzliche Formelzeichen
+\usepackage{siunitx}                     % Zahlen und Einheiten
+
+% -------------------------------------------- Abbildungen, Tabellen, Code
+\usepackage{graphicx}                    % Bilder
+\usepackage{xcolor}                      % Farben
+\usepackage{caption}                     % Beschriftungen
+\usepackage{floatbytocbasic}             % lädt float für die Platzierung [H], passend zu KOMA-Script
+\usepackage{booktabs}                    % Tabellenlinien
+\usepackage{tabularx}                    % Tabellen mit fester Gesamtbreite
+\usepackage{longtable}                   % Tabellen über mehrere Seiten
+\usepackage{ragged2e}                    % Flattersatz mit Silbentrennung
+\usepackage{listingsutf8}                % Codeauszüge, auch aus UTF-8-Dateien (lädt listings)
+
+% ---------------------------------------------- Häufig gebraucht (nach Bedarf)
+% \usepackage{subcaption}     % Teilabbildungen (a), (b)
+% \usepackage{enumitem}       % Abstände und Form von Listen
+% \usepackage{pdfpages}       % PDF-Seiten einbinden, zum Beispiel im Anhang
+% \usepackage{multirow}       % Tabellenzellen über mehrere Zeilen
+% \usepackage{makecell}       % Zeilenumbruch in Tabellenzellen
+% \usepackage{placeins}       % \FloatBarrier hält Abbildungen im Abschnitt
+% \usepackage{tablefootnote}  % Fussnoten in Tabellen
+% \usepackage{tikz}           % Zeichnungen direkt in LaTeX
+% physics nicht zusammen mit siunitx verwenden: beide definieren \qty.
+% Einheiten immer mit siunitx setzen.
+
+% --------------------------------------------------------------- Literatur
+\usepackage[style=apa,backend=biber]{biblatex} % Zitate und Literaturverzeichnis nach APA
+
+% ----------------------------------------- Verweise, möglichst spät laden
+\usepackage[hidelinks]{hyperref}         % Verweise und PDF-Metadaten
+\usepackage{bookmark}                    % Lesezeichen im PDF
+\edef\loadcleveref{\noexpand\usepackage[\langtext{ngerman}{english},capitalise,noabbrev]{cleveref}}
+\loadcleveref                            % Querverweise mit Bezeichnung (\cref)
+\PassOptionsToPackage{nowarn}{tracklang} % Hinweis auf fehlende datatool-Sprachdatei ist hier belanglos
+\usepackage[acronym,nomain,nonumberlist,nogroupskip,nopostdot]{glossaries} % Abkürzungen, muss nach hyperref stehen

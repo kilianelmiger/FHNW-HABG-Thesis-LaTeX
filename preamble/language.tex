@@ -1,0 +1,48 @@
+% !TeX root = ../main.tex
+% Feste Texte in beiden Sprachen und sprachabhängige Einstellungen.
+
+% -------------------------------------------------------------- Überschriften
+\newcommand{\namesummary}{Zusammenfassung}  % steht immer auf Deutsch
+\newcommand{\nameabstract}{Abstract}        % steht immer auf Englisch
+\newcommand{\namethanks}{\langtext{Dank}{Acknowledgements}}
+\newcommand{\nameparameters}{\langtext{Parameterverzeichnis}{List of Parameters}}
+\newcommand{\nameabbreviations}{\langtext{Abkürzungsverzeichnis}{List of Abbreviations}}
+\newcommand{\namebibliography}{\langtext{Literaturverzeichnis}{References}}
+\newcommand{\nameaids}{\langtext{Verwendete Hilfsmittel}{Aids Used}}
+\newcommand{\namedeclaration}{\langtext{Redlichkeitserklärung}{Declaration of Authorship}}
+
+% ----------------------------------------------------- Titelseite, Impressum
+\newcommand{\labelsubmission}{\langtext{Einreichung}{Submission}}
+\newcommand{\labelimprint}{\langtext{Impressum}{Imprint}}
+\newcommand{\labeltitle}{\langtext{Titel}{Title}}
+\newcommand{\labeldocument}{\langtext{Dokument}{Document}}
+\newcommand{\labelproject}{\langtext{Projekt}{Project}}
+\newcommand{\labelprogram}{\langtext{Studienprogramm}{Degree programme}}
+\newcommand{\labelinstitution}{\langtext{Institution}{Institution}}
+\newcommand{\labeldate}{\langtext{Datum}{Date}}
+\newcommand{\labelkeywords}{\langtext{Keywords}{Keywords}}
+\newcommand{\labelmatriculation}{\langtext{Matrikel-Nr.}{Matriculation No.}}
+\newcommand{\labelplacedate}{\langtext{Ort, Datum}{Place, Date}}
+\newcommand{\labelsignature}{\langtext{Unterschrift}{Signature}}
+
+% ------------------------------------------------- Spalten der Verzeichnisse
+\newcommand{\colsymbol}{\langtext{Symbol}{Symbol}}
+\newcommand{\colliterature}{\langtext{Bezeichnung in der Literatur}{Notation in the literature}}
+\newcommand{\colmeaning}{\langtext{Bedeutung}{Meaning}}
+
+% ------------------------------------------- Bezeichnungen von LaTeX anpassen
+\addto\captionsngerman{\renewcommand{\figurename}{Abb.}\renewcommand{\tablename}{Tab.}}
+\addto\captionsbritish{\renewcommand{\figurename}{Fig.}\renewcommand{\tablename}{Tab.}}
+\renewcommand{\lstlistingname}{\langtext{Codeauszug}{Listing}}
+% Bezeichnung der Codeauszüge für \cref, muss nach den Voreinstellungen von cleveref kommen
+\newcommand{\setlistingnames}{%
+  \crefname{listing}{\langtext{Codeauszug}{Listing}}{\langtext{Codeauszüge}{Listings}}%
+  \Crefname{listing}{\langtext{Codeauszug}{Listing}}{\langtext{Codeauszüge}{Listings}}}
+\AtBeginDocument{\expandafter\addto\csname extras\doclanguage\endcsname{\setlistingnames}}
+\AfterEndPreamble{\setlistingnames}
+
+% Anführungszeichen in Schweizer Form «...» für \enquote
+\DeclareQuoteAlias[swiss]{german}{ngerman}
+
+% Dezimalzeichen und Schreibweise der Einheiten zur Sprache
+\langtext{\sisetup{locale=DE}}{\sisetup{locale=UK}}

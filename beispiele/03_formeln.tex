@@ -1,0 +1,203 @@
+% !TeX root = ../beispiele.tex
+\renewcommand{\beispieldatei}{beispiele/03_formeln.tex}
+\chapter{Formeln und Einheiten}
+\label{ch:formeln}
+
+\section{Nummerierte Formel}
+
+Als Empfehlung: Eine Formel erhält eine Nummer, wenn der Text auf sie verweist. Sie gehört zum Satz und trägt deshalb Satzzeichen, und ihre Formelzeichen werden direkt davor oder danach erklärt. Vor \befehl{begin\{equation\}} steht keine Leerzeile, sonst entsteht ein neuer Absatz.
+
+\ergebnis
+% >>> formeinfach
+Der Mittelwert $\bar{x}$ aus $n$ Messwerten $x_i$ ist
+\begin{equation}
+  \bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i .
+  \label{eq:mittelwert}
+\end{equation}
+Mit \cref{eq:mittelwert} lässt sich auch die Streuung berechnen.
+% <<< formeinfach
+\quelltext{formeinfach}
+
+\paket{\texttt{mathtools} (lädt \texttt{amsmath}), bereits geladen.}
+
+\section{Mehrzeilige Herleitung}
+
+\texttt{align} richtet mehrere Zeilen am Zeichen \texttt{\&} aus, meist vor dem Gleichheitszeichen. Jede Zeile erhält eine Nummer, ausser sie endet mit \befehl{notag}. \befehl{intertext} schiebt einen Satz dazwischen, ohne die Ausrichtung zu verlieren. \texttt{align*} setzt alles ohne Nummern.
+
+\ergebnis
+% >>> formherleitung
+\begin{align}
+  s^2 &= \frac{1}{n-1} \sum_{i=1}^{n} (x_i - \bar{x})^2
+      \label{eq:varianz} \\
+      &= \frac{1}{n-1} \sum_{i=1}^{n} (x_i^2 - 2 x_i \bar{x} + \bar{x}^2) \notag \\
+  \intertext{und mit $\sum_{i=1}^{n} x_i = n \bar{x}$ folgt}
+  s^2 &= \frac{1}{n-1} \biggl( \sum_{i=1}^{n} x_i^2 - n \bar{x}^2 \biggr) .
+      \label{eq:varianz-kurz}
+\end{align}
+% <<< formherleitung
+\quelltext{formherleitung}
+
+\paket{\texttt{mathtools}, bereits geladen.}
+
+\section{Herleitung mit Bemerkungen}
+
+Neben jedem Schritt einer Herleitung kann stehen, was gemacht wurde. Das doppelte \texttt{\&\&} in \texttt{align} öffnet eine weitere Spalte rechts neben den Formeln. Die Bemerkungen darin stehen linksbündig untereinander. \befehl{text} setzt darin normalen Text. Nur die letzte Zeile trägt hier eine Nummer.
+
+\ergebnis
+% >>> formbemerkung
+\begin{align}
+  s^2 &= \Delta y^2 + \Delta x^2
+      && \text{Satz des Pythagoras} \notag \\
+  2s \, \mathrm{d}s &= 2 \Delta y \, \mathrm{d}\Delta y
+      + 2 \Delta x \, \mathrm{d}\Delta x
+      && \text{beide Seiten differenzieren} \notag \\
+  \mathrm{d}s &= \frac{\Delta y}{s} \, \mathrm{d}\Delta y
+      + \frac{\Delta x}{s} \, \mathrm{d}\Delta x
+      && \text{durch $2s$ teilen} \label{eq:ds}
+\end{align}
+% <<< formbemerkung
+\quelltext{formbemerkung}
+
+\paket{\texttt{mathtools}, bereits geladen.}
+
+\section{Fallunterscheidung}
+
+Hängt eine Formel von einer Bedingung ab, fasst eine geschweifte Klammer die Fälle zusammen. \texttt{dcases} setzt die Zeilen im Displaystil, Brüche also in voller Grösse, \texttt{cases} kleiner. Das \texttt{\&} trennt die Formel von der Bedingung. Das Beispiel ist der Richtungswinkel aus Koordinatendifferenzen für $\Delta x \neq 0$.
+
+\ergebnis
+% >>> formfall
+\begin{equation}
+  t = \arctan\frac{\Delta y}{\Delta x} +
+  \begin{dcases}
+    0                 & \text{für } \Delta x > 0,\ \Delta y \geq 0, \\
+    \qty{200}{\gon}   & \text{für } \Delta x < 0, \\
+    \qty{400}{\gon}   & \text{für } \Delta x > 0,\ \Delta y < 0.
+  \end{dcases}
+  \label{eq:richtungswinkel}
+\end{equation}
+% <<< formfall
+\quelltext{formfall}
+
+\paket{\texttt{mathtools} für \texttt{dcases}, bereits geladen.}
+
+\section{Gleichungssystem}
+
+Als Empfehlung: In einem Gleichungssystem gleiche Unbekannte untereinander setzen. \texttt{alignedat} richtet dazu mehrere Spalten aus. Jedes \texttt{\&} wechselt zwischen rechts- und linksbündig, deshalb steht vor und nach jedem Rechenzeichen eines. \texttt{\{\}} sorgt für die richtigen Abstände um das Zeichen.
+
+\ergebnis
+% >>> formsystem
+\begin{equation}
+  \left\{
+  \begin{alignedat}{3}
+    2x &{}+{}& y  &{}-{}& z  &= 3  \\
+     x &{}-{}& 3y &{}+{}& 2z &= -1 \\
+       &     & y  &{}+{}& 4z &= 7
+  \end{alignedat}
+  \right.
+  \label{eq:system}
+\end{equation}
+% <<< formsystem
+\quelltext{formsystem}
+
+\paket{\texttt{mathtools} (lädt \texttt{amsmath}), bereits geladen.}
+
+\section{Matrizen und Vektoren}
+
+\texttt{pmatrix} setzt runde, \texttt{bmatrix} eckige Klammern. \texttt{\&} trennt die Spalten, \texttt{\textbackslash\textbackslash} die Zeilen. Fett gesetzte Zeichen für Vektoren und Matrizen erzeugt \befehl{mathbf}, das hochgestellte T für «transponiert» \texttt{\textasciicircum\textbackslash mathsf\{T\}}.
+
+\ergebnis
+% >>> formmatrix
+\begin{equation}
+  \mathbf{R}(\alpha) =
+  \begin{pmatrix}
+    \cos\alpha & -\sin\alpha \\
+    \sin\alpha &  \cos\alpha
+  \end{pmatrix},
+  \qquad
+  \mathbf{R}^{\mathsf{T}} \mathbf{R} =
+  \begin{bmatrix}
+    1 & 0 \\
+    0 & 1
+  \end{bmatrix}
+  \label{eq:drehmatrix}
+\end{equation}
+% <<< formmatrix
+\quelltext{formmatrix}
+
+\paket{\texttt{mathtools}, bereits geladen.}
+
+\section{Definition und Satz}
+
+Begriffe und Aussagen, auf die man sich später bezieht, erhalten mit \texttt{amsthm} eine eigene Umgebung mit Nummer. Die Umgebungen werden einmal in der Präambel festgelegt. Dort steht auch, wie \befehl{cref} sie nennt. \texttt{proof} setzt einen Beweis mit Schlusszeichen.
+
+\quelltext[beispiele/praeambel_beispiele.tex]{satzpraeambel}
+
+\ergebnis
+% >>> formsatz
+\begin{definition}[Redundanz]
+  \label{def:redundanz}
+  Die Redundanz $r = n - u$ ist die Zahl der Beobachtungen $n$
+  abzüglich der Zahl der Unbekannten $u$.
+\end{definition}
+
+\begin{satz}
+  \label{satz:kontrolle}
+  Ist nach \cref{def:redundanz} $r = 0$, lässt sich keine Beobachtung
+  durch die anderen kontrollieren.
+\end{satz}
+
+\begin{proof}
+  Bei $r = 0$ werden alle Beobachtungen gebraucht, um die Unbekannten zu
+  bestimmen. Keine bleibt für eine Kontrolle übrig.
+\end{proof}
+% <<< formsatz
+\quelltext{formsatz}
+
+\paket{Ergänzen: \befehl{usepackage\{amsthm\}} im Block «Häufig gebraucht». Es muss nach \texttt{amsmath} und vor \texttt{cleveref} stehen, das ist dort der Fall.}
+
+\section{Algorithmus als Pseudocode}
+
+Pseudocode beschreibt ein Verfahren unabhängig von einer Programmiersprache. \texttt{algorithmic} setzt die Schritte mit Einzug und Zeilennummern, \texttt{algorithm} macht daraus eine nummerierte Gleitumgebung. Die deutschen Bezeichnungen stehen in der Präambel.
+
+\quelltext[beispiele/praeambel_beispiele.tex]{algopraeambel}
+
+\ergebnis[7cm]
+% >>> formalgo
+\begin{algorithm}[htbp]
+  \caption{Mittelwert ohne Ausreisser}
+  \label{alg:mittel}
+  \begin{algorithmic}[1]
+    \Require Messwerte $x_1, \dots, x_n$, Faktor $k$
+    \Ensure Mittelwert $\bar{x}$
+    \Repeat
+      \State $\bar{x} \gets$ Mittelwert, $s \gets$ Standardabweichung
+      \State entferne alle $x_i$ mit $\lvert x_i - \bar{x} \rvert > k s$
+    \Until{kein Wert mehr entfernt wurde}
+    \State \Return $\bar{x}$
+  \end{algorithmic}
+\end{algorithm}
+% <<< formalgo
+\quelltext{formalgo}
+
+\paket{Ergänzen: \befehl{usepackage\{algorithm\}} und \befehl{usepackage\{algpseudocode\}}.}
+
+\section{Zahlen und Einheiten}
+\label{sec:einheiten}
+
+\texttt{siunitx} setzt Zahlen und Einheiten im ganzen Dokument gleich, mit dem richtigen Abstand und ohne Umbruch dazwischen. \befehl{qty} steht für einen Wert mit Einheit, \befehl{num} für eine Zahl allein, \befehl{unit} für eine Einheit allein. Die Befehle funktionieren im Text und in Formeln. \befehl{gon} ist in der Vorlage zusätzlich definiert.
+
+\ergebnis[7cm]
+% >>> formeinheiten
+\begin{itemize}
+  \item Wert mit Einheit: \qty{9.81}{\metre\per\second\squared}
+  \item Wert mit Standardunsicherheit: \qty{12.3456(12)}{\metre}
+  \item Winkel: \qty{52.3456}{\gon}, \ang{47.5} oder \ang{47;30;15}
+  \item Grosse und kleine Zahlen: \num{1234567} und \num{2.5e-6}
+  \item Bereich: \qtyrange{5}{20}{\degreeCelsius}
+  \item Aufzählung: \qtylist{1;2;5}{\kilo\metre}
+  \item Einheit allein, zum Beispiel für eine Achse: \unit{\milli\metre\per\kilo\metre}
+\end{itemize}
+% <<< formeinheiten
+\quelltext{formeinheiten}
+
+\paket{\texttt{siunitx}, bereits geladen. Die Befehle gelten ab Version 3. In älteren Anleitungen steht noch \befehl{SI} statt \befehl{qty} und \befehl{si} statt \befehl{unit}. Diese Befehle gibt es weiterhin, die Anleitung rät aber davon ab, sie in neuen Dokumenten zu verwenden.}

@@ -1,0 +1,272 @@
+% !TeX root = ../beispiele.tex
+\renewcommand{\beispieldatei}{beispiele/01_abbildungen.tex}
+\chapter{Abbildungen}
+\label{ch:abbildungen}
+
+Die Platzhalterbilder \texttt{example-image-a} und ähnliche stammen aus dem Paket \texttt{mwe}, das zu TeX Live gehört. An ihrer Stelle steht in der eigenen Arbeit der Pfad zum Bild, zum Beispiel \texttt{figures/uebersicht}. Die Dateiendung darf fehlen.
+
+\section{Einzelne Abbildung mit Verweis}
+
+Der Normalfall: ein Bild, eine Beschriftung, ein Verweis im Text. Als Empfehlung: jede Abbildung im Text mindestens einmal erwähnen. Die Angabe \texttt{[htbp]} erlaubt LaTeX, das Bild hier, oben, unten oder auf einer eigenen Seite zu setzen. Weil es sich dadurch verschieben kann, verweist man mit \befehl{cref} und nicht mit «die folgende Abbildung».
+
+\ergebnis
+% >>> abbeinzeln
+Das Vorgehen ist in \cref{fig:einzeln} dargestellt.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.5\textwidth]{example-image}
+  \caption[Übersicht des Vorgehens]{Übersicht des Vorgehens. Die kurze
+    Fassung in eckigen Klammern erscheint im Abbildungsverzeichnis.}
+  \label{fig:einzeln} % immer nach \caption
+\end{figure}
+% <<< abbeinzeln
+\quelltext{abbeinzeln}
+
+\paket{\texttt{graphicx}, \texttt{caption} und \texttt{cleveref}, alle bereits geladen.}
+
+\section{Zwei Abbildungen nebeneinander}
+
+Zwei eigenständige Bilder teilen sich eine Zeile und behalten je eine eigene Nummer. Das spart Platz, wenn die Bilder zwar zusammenpassen, aber einzeln erwähnt werden. Zwischen den beiden \texttt{minipage}-Umgebungen darf keine Leerzeile stehen, sonst rutscht die zweite nach unten.
+
+\ergebnis[8cm]
+% >>> abbzwei
+\begin{figure}[htbp]
+  \begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{example-image-a}
+    \caption{Zustand vor der Messung}
+    \label{fig:vorher}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{example-image-b}
+    \caption{Zustand nach der Messung}
+    \label{fig:nachher}
+  \end{minipage}
+\end{figure}
+% <<< abbzwei
+\quelltext{abbzwei}
+
+\paket{Kein zusätzliches Paket nötig.}
+
+\section{Beschriftung neben dem Bild}
+
+Bei einem schmalen oder quadratischen Bild bleibt neben ihm viel Platz frei. KOMA-Script setzt die Beschriftung mit \texttt{captionbeside} daneben. Das optionale Argument nach der Beschriftung legt die Seite fest, hier \texttt{r} für rechts. Das \befehl{label} steht hier im Text der Beschriftung.
+
+\ergebnis[7cm]
+% >>> abbdaneben
+\begin{figure}[htbp]
+  \begin{captionbeside}{Platzhalter für ein quadratisches Bild. Die
+      Beschriftung nutzt den Platz daneben.\label{fig:daneben}}[r]
+    \includegraphics[width=0.35\textwidth]{example-image-1x1}
+  \end{captionbeside}
+\end{figure}
+% <<< abbdaneben
+\quelltext{abbdaneben}
+
+\paket{Kein zusätzliches Paket nötig, \texttt{captionbeside} gehört zu KOMA-Script.}
+
+\section{Bild neben Tabelle}
+
+Gehören ein Bild und eine Tabelle zusammen, zum Beispiel eine Skizze und die Koordinaten der Punkte, stehen sie am besten nebeneinander. Zwei \texttt{minipage} teilen die Breite. Damit beide sicher zusammen bleiben, steht keine Gleitumgebung darum, und beide Beschriftungen entstehen mit \befehl{captionof}. Der Titel der Tabelle steht wie in der Vorlage oben.
+
+\ergebnis[8.5cm]
+% >>> abbtabelle
+\noindent
+  \begin{minipage}[b]{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{example-image-c}
+    \captionof{figure}{Lage der Punkte}
+    \label{fig:lage}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.52\textwidth}
+    \centering
+    \captionof{table}{Koordinaten der Punkte (erfunden)}
+    \label{tab:lage}
+    \begin{tabular}{@{}l S[table-format=3.2] S[table-format=3.2]@{}}
+      \toprule
+      Punkt & {$y$ (\unit{\metre})} & {$x$ (\unit{\metre})} \\
+      \midrule
+      P1 & 102.35 & 210.80 \\
+      P2 & 145.10 & 188.42 \\
+      P3 & 120.77 & 152.06 \\
+      \bottomrule
+    \end{tabular}
+  \end{minipage}
+% <<< abbtabelle
+\quelltext{abbtabelle}
+
+\paket{\texttt{caption} für \befehl{captionof}, \texttt{siunitx} und \texttt{booktabs}, alle bereits geladen.}
+
+\section{Teilabbildungen}
+
+Gehören mehrere Bilder zu einer Aussage, erhalten sie eine gemeinsame Nummer und je einen Buchstaben. Im Text lässt sich auf das Ganze oder auf einen Teil verweisen. Das passt für Vergleiche, zum Beispiel dasselbe Objekt mit zwei Verfahren.
+
+\ergebnis[8.5cm]
+% >>> abbteil
+\Cref{fig:vergleich} vergleicht zwei Verfahren. Das erste zeigt
+\cref{fig:vergleich-a}, das zweite \cref{fig:vergleich-b}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[t]{0.45\textwidth}
+    \includegraphics[width=\linewidth]{example-image-a}
+    \caption{Verfahren A}
+    \label{fig:vergleich-a}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.45\textwidth}
+    \includegraphics[width=\linewidth]{example-image-b}
+    \caption{Verfahren B}
+    \label{fig:vergleich-b}
+  \end{subfigure}
+  \caption{Vergleich der beiden Verfahren}
+  \label{fig:vergleich}
+\end{figure}
+% <<< abbteil
+\quelltext{abbteil}
+
+\paket{\texttt{subcaption}, auskommentiert.}
+
+\section{Bildraster 2 × 2}
+
+Vier Bilder im Raster eignen sich für Ansichten von allen Seiten oder vier Zeitpunkte. Es sind Teilabbildungen wie oben, die nach zwei Bildern mit \texttt{\textbackslash\textbackslash} eine neue Zeile beginnen. Der Abstand zwischen den Zeilen steht in eckigen Klammern dahinter.
+
+\ergebnis[13cm]
+% >>> abbraster
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[t]{0.38\textwidth}
+    \includegraphics[width=\linewidth]{example-image-a}
+    \caption{Ansicht Nord}
+  \end{subfigure}\hspace{0.04\textwidth}
+  \begin{subfigure}[t]{0.38\textwidth}
+    \includegraphics[width=\linewidth]{example-image-b}
+    \caption{Ansicht Ost}
+  \end{subfigure}\\[3mm]
+  \begin{subfigure}[t]{0.38\textwidth}
+    \includegraphics[width=\linewidth]{example-image-c}
+    \caption{Ansicht Süd}
+  \end{subfigure}\hspace{0.04\textwidth}
+  \begin{subfigure}[t]{0.38\textwidth}
+    \includegraphics[width=\linewidth]{example-image}
+    \caption{Ansicht West}
+  \end{subfigure}
+  \caption{Gebäude von vier Seiten}
+  \label{fig:raster}
+\end{figure}
+% <<< abbraster
+\quelltext{abbraster}
+
+\paket{\texttt{subcaption}, auskommentiert.}
+
+\section{Pfeile und Beschriftungen im Bild}
+
+Ein Foto wird verständlich, wenn Pfeile und Beschriftungen auf die wichtigen Stellen zeigen. TikZ legt dazu ein Koordinatensystem über das Bild, das von \texttt{(0,0)} unten links bis \texttt{(1,1)} oben rechts reicht. Die Beschriftung bleibt damit auch an der richtigen Stelle, wenn sich die Bildgrösse ändert. Die auskommentierte Zeile blendet ein Hilfsraster ein, an dem sich die Koordinaten ablesen lassen.
+
+\ergebnis[8cm]
+% >>> abbpfeile
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \node[anchor=south west, inner sep=0] (bild) at (0,0)
+      {\includegraphics[width=0.6\textwidth]{example-image-a}};
+    \begin{scope}[x={(bild.south east)}, y={(bild.north west)}]
+      % \draw[help lines, xstep=0.1, ystep=0.1] (0,0) grid (1,1);
+      \draw[red, very thick, -{Stealth}]
+        (0.12,0.88) node[above right, fill=white] {Riss} -- (0.35,0.62);
+      \draw[red, very thick] (0.62,0.15) rectangle (0.88,0.42);
+      \node[red, fill=white, anchor=north] at (0.75,0.15) {Abplatzung};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Schäden an einer Mauer, eingezeichnet}
+  \label{fig:pfeile}
+\end{figure}
+% <<< abbpfeile
+\quelltext{abbpfeile}
+
+\paket{\texttt{tikz}, auskommentiert. Zusätzlich ergänzen: \befehl{usetikzlibrary\{babel, arrows.meta\}}.}
+
+\section{Ausschnittvergrösserung}
+
+Ein vergrösserter Ausschnitt zeigt ein Detail, ohne dass das ganze Bild an Übersicht verliert. Die TikZ-Bibliothek \texttt{spy} zeichnet eine Lupe und verbindet sie mit der vergrösserten Stelle. Die Koordinaten zählen in Zentimetern ab der Bildmitte.
+
+\ergebnis[8cm]
+% >>> abbspy
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[spy using outlines={circle, magnification=3,
+      size=3cm, connect spies}]
+    \node[inner sep=0] {\includegraphics[width=0.5\textwidth]{example-image-b}};
+    \spy[red, thick] on (1.6,1.2) in node at (6.5,0);
+  \end{tikzpicture}
+  \caption{Bild mit dreifach vergrössertem Ausschnitt}
+  \label{fig:spy}
+\end{figure}
+% <<< abbspy
+\quelltext{abbspy}
+
+\paket{\texttt{tikz}, auskommentiert. Zusätzlich ergänzen: \befehl{usetikzlibrary\{spy\}}.}
+
+\section{Text umfliesst ein Bild}
+
+Ein kleines Bild kann am Rand stehen, während der Text daneben weiterläuft. Das spart Platz, verlangt aber Sorgfalt: Mit \texttt{r} steht \texttt{wrapfigure} genau an dieser Stelle, erst mit \texttt{R} darf es gleiten. Es darf nicht in einer Liste stehen, und reicht der Platz bis zum Seitenende nicht, erzwingt \texttt{wrapfig} einen Seitenumbruch. Die Zahl in eckigen Klammern legt fest, wie viele Zeilen schmaler werden. Als Empfehlung: erst am Schluss einsetzen, wenn der Text feststeht.
+
+\ergebnis[7cm]
+% >>> abbumfliessen
+\begin{wrapfigure}[8]{r}{0.32\textwidth} % 8 Zeilen schmaler
+  \centering
+  \includegraphics[width=\linewidth]{example-image-c}
+  \caption{Vermarkung}
+  \label{fig:umfliessen}
+\end{wrapfigure}
+Ein Bolzen wird in Fels oder Beton gebohrt und eingeklebt. Er bleibt
+über Jahrzehnte stabil und lässt sich mit dem Lotstock genau anzielen.
+Im weichen Boden verwendet man dagegen Pflöcke oder Rohre, die mit der
+Zeit nachgeben können. Für ein Überwachungsnetz eignen sich deshalb vor
+allem Punkte auf festem Untergrund. Wer die Punkte später wiederfinden
+muss, hält ihre Lage zusätzlich mit Fotos und einer Skizze fest. Eine
+Beschreibung der Umgebung hilft, wenn ein Punkt überwachsen oder
+verschüttet ist. So bleibt das Netz auch nach Jahren noch nutzbar.
+% <<< abbumfliessen
+\quelltext{abbumfliessen}
+
+\paket{Ergänzen: \befehl{usepackage\{wrapfig\}}.}
+
+\section{Abbildung über die ganze Seitenbreite}
+
+Ein Panorama oder ein Plan braucht manchmal mehr Platz als der Textblock. \befehl{makebox} mit der Breite \befehl{textwidth} zentriert ein breiteres Bild auf dem Textblock, ohne dass LaTeX eine zu lange Zeile meldet. Für die Breite des Textblocks genügt \texttt{width=\befehl{textwidth}} ohne \befehl{makebox}. Mit \texttt{trim} und \texttt{clip} lässt sich ein Bild zuschneiden, in der Reihenfolge links, unten, rechts, oben.
+
+\ergebnis[9.5cm]
+% >>> abbbreit
+\begin{figure}[htbp]
+  \centering
+  \makebox[\textwidth][c]{%
+    \includegraphics[width=\paperwidth,
+      trim=0 25bp 0 45bp, clip]{example-image-16x9}} % schneidet unten und oben ab
+  \caption{Abbildung von Blattrand zu Blattrand}
+  \label{fig:breit}
+\end{figure}
+% <<< abbbreit
+\quelltext{abbbreit}
+
+\paket{Kein zusätzliches Paket nötig.}
+
+\section{Platzierung steuern}
+
+LaTeX verschiebt Abbildungen innerhalb der erlaubten Positionen, zum Beispiel an den Anfang der nächsten Seite. Als Empfehlung: während des Schreibens nicht dagegen ankämpfen. Stört eine Platzierung am Schluss noch, helfen zwei Mittel: \texttt{[H]} setzt die Abbildung genau an diese Stelle, und \befehl{FloatBarrier} verhindert, dass Abbildungen in den nächsten Abschnitt wandern.
+
+\ergebnis[6.5cm]
+% >>> abbplatz
+\begin{figure}[H] % genau hier, ohne Verschieben
+  \centering
+  \includegraphics[width=0.3\textwidth]{example-image-c}
+  \caption{Fest platzierte Abbildung}
+  \label{fig:fest}
+\end{figure}
+
+\FloatBarrier % alle offenen Abbildungen kommen vor dieser Stelle
+% <<< abbplatz
+\quelltext{abbplatz}
+
+\paket{\texttt{float} für \texttt{[H]} ist bereits geladen (über \texttt{floatbytocbasic}). \texttt{placeins} für \befehl{FloatBarrier} ist auskommentiert.}

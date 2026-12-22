@@ -1,0 +1,14 @@
+% !TeX root = ../main.tex
+% Literatur nach APA. Die Datei wird in metadata.tex gewählt.
+\addbibresource{\bibfile}
+
+\DeclareDelimFormat{nameyeardelim}{\addcomma\space}  % Komma zwischen Name und Jahr
+\DeclareFieldFormat{apacase}{#1}                     % Gross- und Kleinschreibung der Titel beibehalten
+\DefineBibliographyStrings{ngerman}{
+  andothers = {et\addabbrvspace al\adddot},
+  nodate    = {o\adddot\addabbrvspace D\adddot}
+}
+
+\setlength{\bibitemsep}{1.5\itemsep}                 % Abstand zwischen den Einträgen
+\setcounter{biburllcpenalty}{7000}                   % Umbruch von Webadressen nach Kleinbuchstaben
+\setcounter{biburlucpenalty}{8000}                   % Umbruch von Webadressen nach Grossbuchstaben

@@ -1,0 +1,151 @@
+% !TeX root = ../beispiele.tex
+\renewcommand{\beispieldatei}{beispiele/05_code.tex}
+\chapter{Code}
+\label{ch:code}
+
+Als Empfehlung: In den Hauptteil nur kurze Auszüge setzen, die eine Aussage stützen. Vollständige Programme gehören in den Anhang oder in die digitale Abgabe.
+
+\section{Code im Text}
+
+Namen von Funktionen, Variablen und Dateien heben sich in Schreibmaschinenschrift vom Text ab. \befehl{lstinline} übernimmt Sonderzeichen wie den Unterstrich unverändert. Das Trennzeichen, hier der senkrechte Strich, darf im Code nicht vorkommen. Ein kurzer Auszug steht direkt in der Umgebung \texttt{lstlisting}.
+
+\ergebnis
+% >>> codetext
+Die Funktion \lstinline|mean_value(x)| steht in \cref{lst:mittel}.
+
+\begin{lstlisting}[language=Python, caption={Mittelwert in Python}, label={lst:mittel}]
+def mean_value(x):
+    """Mittelwert für eine Liste von Zahlen."""
+    return sum(x) / len(x)
+\end{lstlisting}
+% <<< codetext
+\quelltext{codetext}
+
+\paket{\texttt{listingsutf8} (lädt \texttt{listings}), bereits geladen. Der Stil steht in \texttt{preamble/macros.tex}.}
+
+\section{Code aus einer Datei}
+
+Wird der Code aus der Programmdatei eingebunden, stimmt der Abdruck immer mit dem Programm überein. Dafür gibt es in der Vorlage den Befehl \befehl{codefile}. Die Datei darf Umlaute enthalten, aber keine Zeichen ausserhalb von Latin-1, zum Beispiel keine griechischen Buchstaben.
+
+\ergebnis[6cm]
+% >>> codedatei
+\codefile[language=Python,
+  caption={Ganze Datei \texttt{beispiel.py}},
+  label={lst:datei}]{code/beispiel.py}
+% <<< codedatei
+\quelltext{codedatei}
+
+\paket{\texttt{listingsutf8}, bereits geladen. \befehl{codefile} ist in \texttt{preamble/macros.tex} definiert.}
+
+\section{Ausschnitt mit Zeilennummern}
+
+Oft genügen wenige Zeilen einer längeren Datei. \texttt{firstline} und \texttt{lastline} wählen den Ausschnitt. \texttt{firstnumber} sorgt dafür, dass die Nummern mit der Datei übereinstimmen. Ändert sich die Datei, müssen die Zeilenangaben von Hand nachgeführt werden.
+
+\ergebnis
+% >>> codeausschnitt
+\codefile[language=Python,
+  firstline=4, lastline=6, firstnumber=4,
+  caption={Zeilen 4 bis 6 aus \texttt{beispiel.py}},
+  label={lst:ausschnitt}]{code/beispiel.py}
+% <<< codeausschnitt
+\quelltext{codeausschnitt}
+
+\paket{\texttt{listingsutf8}, bereits geladen.}
+
+\section{Mehrere Programmiersprachen}
+
+\texttt{listings} kennt die Schlüsselwörter vieler Sprachen, darunter die hier gezeigten Python, Matlab, R und SQL. \texttt{language} wählt die Sprache für ein einzelnes Listing. Kommentare und Schlüsselwörter erscheinen dann im Stil der Vorlage. Die Bezeichnung «Listing» in der Beschriftung bleibt für alle Sprachen gleich.
+
+\ergebnis
+% >>> codesprachen
+\begin{lstlisting}[language=Matlab, caption={Mittelwert in Matlab}]
+function m = mittelwert(x)
+  % Mittelwert eines Vektors
+  m = sum(x) / numel(x);
+end
+\end{lstlisting}
+
+\begin{lstlisting}[language=R, caption={Mittelwert in R}]
+mittelwert <- function(x) {
+  sum(x) / length(x)  # Mittelwert eines Vektors
+}
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL, caption={Mittelwert je Kampagne in SQL}]
+SELECT kampagne, AVG(verbesserung) AS mittelwert
+FROM messungen
+GROUP BY kampagne;
+\end{lstlisting}
+% <<< codesprachen
+\quelltext{codesprachen}
+
+\paket{\texttt{listingsutf8}, bereits geladen. Die Liste aller Sprachen steht in der Anleitung von \texttt{listings}.}
+
+\section{Ausgabe im Terminal}
+\label{sec:terminal}
+
+Als Empfehlung: Befehle und Ausgaben aus dem Terminal anders setzen als Programmcode, damit man sie unterscheiden kann. Ein eigener Stil in der Präambel legt das einmal fest, hier weisse Schrift auf dunklem Grund ohne Zeilennummern. Programm und Ausgabe sind erfunden, die Zahlen passen zur Datei des Boxplots in \cref{fig:boxplot}.
+
+\quelltext[beispiele/praeambel_beispiele.tex]{terminalpraeambel}
+
+\ergebnis
+% >>> codeterminal
+\begin{lstlisting}[style=terminal]
+$ python auswertung.py daten/verbesserungen.csv
+24 Zeilen gelesen
+Kampagne 3: Mittelwert 0.02 mm, Standardabweichung 0.61 mm
+\end{lstlisting}
+% <<< codeterminal
+\quelltext{codeterminal}
+
+\paket{\texttt{listingsutf8}, bereits geladen.}
+
+\section{Hervorgehobene Zeilen}
+
+Geänderte oder wichtige Zeilen lassen sich hervorheben. \texttt{moredelim} legt ein Zeichen fest, das im Listing selbst nicht erscheint. Alles zwischen zwei solchen Zeichen erhält den angegebenen Stil. Das Zeichen darf im Code sonst nicht vorkommen, hier ist es \texttt{@}.
+
+\ergebnis
+% >>> codehervor
+\begin{lstlisting}[language=Python,
+    moredelim={**[is][\color{red!70!black}\bfseries]{@}{@}},
+    caption={Gewichteter Mittelwert, geänderte Zeilen hervorgehoben},
+    label={lst:hervor}]
+def mean_value(x, weights):
+    """Gewichteter Mittelwert."""
+@    total = sum(w * xi for w, xi in zip(weights, x))@
+@    return total / sum(weights)@
+\end{lstlisting}
+% <<< codehervor
+\quelltext{codehervor}
+
+\paket{\texttt{listingsutf8}, bereits geladen.}
+
+\section{Ordnerstruktur als Baum}
+
+Ein Baum zeigt auf einen Blick, wie eine digitale Abgabe oder ein Projekt aufgebaut ist. Jede eckige Klammer ist ein Eintrag, verschachtelte Klammern sind Unterordner. \texttt{folder} zeichnet die Linien wie in einem Dateimanager, \texttt{grow\textquotesingle=0} lässt den Baum nach rechts wachsen.
+
+\ergebnis[6cm]
+% >>> codebaum
+\begin{figure}[htbp]
+  \centering
+  \begin{forest}
+    for tree={font=\ttfamily\small, folder, grow'=0, s sep=0pt, inner ysep=1.5pt}
+    [abgabe/
+      [bericht.pdf]
+      [daten/
+        [rohdaten/]
+        [ausgewertet/]
+      ]
+      [code/
+        [auswertung.py]
+        [README.md]
+      ]
+    ]
+  \end{forest}
+  \caption{Beispiel für den Aufbau einer digitalen Abgabe}
+  \label{fig:baum}
+\end{figure}
+% <<< codebaum
+\quelltext{codebaum}
+
+\paket{Ergänzen: \befehl{usepackage[edges]\{forest\}}.}

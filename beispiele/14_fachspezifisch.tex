@@ -1,0 +1,171 @@
+% !TeX root = ../beispiele.tex
+\renewcommand{\beispieldatei}{beispiele/14_fachspezifisch.tex}
+\chapter{Architektur, Bau und Geomatik}
+\label{ch:fach}
+
+Dieses Kapitel sammelt Beispiele, die in Arbeiten aus Architektur, Bau und Geomatik häufig vorkommen. Alle Werte, Koordinaten und Pläne sind erfunden.
+
+\section{Winkel in Gon}
+
+Die Vorlage legt die Einheit Gon mit \befehl{DeclareSIUnit} fest. Danach funktioniert \befehl{gon} wie die Einheiten von \texttt{siunitx}, im Beispiel auch mit der Vorsilbe \befehl{milli}. Grad stehen mit \befehl{ang}.
+
+\ergebnis
+% >>> fachgon
+Die Richtung beträgt \qty{123.4567}{\gon}, der Zenitwinkel \qty{98.7654}{\gon}.
+Ein rechter Winkel misst \qty{100}{\gon} oder \ang{90}.
+Die Korrektur von \qty{-1.2}{\milli\gon} ist klein.
+% <<< fachgon
+\quelltext{fachgon}
+
+So ist die Einheit in \texttt{preamble/macros.tex} festgelegt:
+\quellzeilen{5}{5}{preamble/macros.tex}
+
+\paket{\texttt{siunitx}, bereits geladen.}
+
+\section{Messwert mit Unsicherheit}
+
+\texttt{siunitx} setzt eine Unsicherheit wahlweise in Klammern hinter die letzten Stellen oder getrennt mit \(\pm\). Die Eingabe ist in beiden Fällen gleich, \texttt{uncertainty-mode} wählt die Form. Ohne Angabe gilt die kompakte Form. Als Empfehlung: im Text sagen, welche Unsicherheit gemeint ist, zum Beispiel die Standardunsicherheit.
+
+\ergebnis
+% >>> fachunsicherheit
+\begin{itemize}
+  \item Kompakt: \qty{12.3456 \pm 0.0012}{\metre}
+  \item Getrennt: \qty[uncertainty-mode=separate]{12.3456 \pm 0.0012}{\metre}
+  \item Winkel: \qty[uncertainty-mode=separate]{123.4567 \pm 0.0005}{\gon}
+\end{itemize}
+% <<< fachunsicherheit
+\quelltext{fachunsicherheit}
+
+\paket{\texttt{siunitx}, bereits geladen. Mit \befehl{sisetup\{uncertainty-mode=separate\}} in der Präambel gilt die Form im ganzen Dokument.}
+
+\section{Koordinatenliste}
+
+Koordinaten stehen in einer Tabelle mit \texttt{S}-Spalten. \texttt{table-format} legt die Zahl der Stellen vor und nach dem Komma fest. Die Ziffern werden in Dreiergruppen gegliedert, und alle Kommas stehen untereinander. Als Empfehlung: Bezugsrahmen und Höhensystem in der Beschriftung nennen. Die Koordinaten sind erfunden, auch wenn sie im Schweizer Bezugsrahmen liegen.
+
+\ergebnis[6cm]
+% >>> fachkoord
+\begin{table}[htbp]
+  \centering
+  \caption{Koordinaten der Punkte, LV95 und LN02 (erfunden)}
+  \label{tab:koord}
+  \begin{tabular}{@{}l
+                  S[table-format=7.3]
+                  S[table-format=7.3]
+                  S[table-format=3.3]@{}}
+    \toprule
+    Punkt & {E (\unit{\metre})} & {N (\unit{\metre})} & {H (\unit{\metre})} \\
+    \midrule
+    F1 & 2611204.318 & 1264871.902 & 412.556 \\
+    F2 & 2611398.045 & 1264903.117 & 415.031 \\
+    F3 & 2611297.660 & 1265052.484 & 421.879 \\
+    P1 & 2611262.913 & 1264932.270 & 414.208 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+% <<< fachkoord
+\quelltext{fachkoord}
+
+\paket{\texttt{siunitx} und \texttt{booktabs}, bereits geladen.}
+
+\section{Planausschnitt mit Massstab und Nordpfeil}
+
+Ein einfacher Situationsplan lässt sich direkt in TikZ zeichnen. Mit \texttt{x=2.5mm} und \texttt{y=2.5mm} entspricht eine Einheit einem Meter im Massstab 1:400. Der Massstabsbalken bleibt auch richtig, wenn das Bild verkleinert wird. Die Angabe 1:400 gilt dagegen nur beim Druck in Originalgrösse.
+
+\ergebnis[8cm]
+% >>> fachplan
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=2.5mm, y=2.5mm, font=\footnotesize]
+    % Strasse und Parzellen, eine Einheit ist ein Meter
+    \fill[black!8] (-2,-7) rectangle (52,-1);
+    \node at (25,-4) {Strasse};
+    \draw (0,0) rectangle (24,20);
+    \draw (24,0) rectangle (50,20);
+    \node[font=\footnotesize\itshape] at (2.5,18) {1203};
+    \node[font=\footnotesize\itshape] at (26.5,18) {1204};
+
+    % Gebäude
+    \filldraw[fill=black!25] (4,4) rectangle (18,14);
+    \filldraw[fill=black!25] (29,3) -- (45,3) -- (45,15) -- (37,15)
+                             -- (37,10) -- (29,10) -- cycle;
+    \node at (11,9) {Wohnhaus};
+    \node at (37,6.5) {Werkstatt};
+
+    % Massstabsbalken, 20 m
+    \foreach \x in {0,10} {
+      \fill (\x,-11) rectangle ++(5,1);
+      \draw (\x+5,-11) rectangle ++(5,1);
+    }
+    \foreach \x in {0,10,20}
+      \node[below] at (\x,-11) {\x};
+    \node[right] at (20.5,-10.5) {m};
+    \node[right] at (30,-10.5) {1:400};
+
+    % Nordpfeil
+    \begin{scope}[shift={(48,-12)}]
+      \fill (0,0) -- (-1,-1) -- (0,3) -- cycle;
+      \draw (0,0) -- (1,-1) -- (0,3) -- cycle;
+      \node[above] at (0,3) {N};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Situationsplan mit Massstabsbalken und Nordpfeil (erfunden)}
+  \label{fig:plan}
+\end{figure}
+% <<< fachplan
+\quelltext{fachplan}
+
+\paket{\texttt{tikz}, wie bei den Schemata in \cref{ch:schemata}.}
+
+\section{Bauteil mit Bemassung}
+
+Eine Bemassung besteht aus Hilfslinien, Masslinien mit Pfeilen und den Zahlen. Ein Stil (\texttt{mass}) legt die Pfeile einmal fest. Mit \texttt{x=0.3mm} lassen sich alle Koordinaten direkt in Millimetern eingeben. Die Bibliothek \texttt{patterns} füllt die Schichten mit Schraffuren.
+
+\ergebnis[8cm]
+% >>> fachbemassung
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=0.3mm, y=0.3mm, font=\footnotesize,
+      mass/.style={{Latex[length=1.6mm]}-{Latex[length=1.6mm]}, thin},
+      hilfslinie/.style={thin, gray}]
+    % Schichten von innen nach aussen, Masse in Millimetern
+    \draw[pattern=north east lines] (0,0) rectangle (200,300);
+    \draw[pattern=crosshatch dots, pattern color=black!50]
+      (200,0) rectangle (360,300);
+    \draw[fill=black!15] (360,0) rectangle (380,300);
+    \node[rotate=90, fill=white, inner sep=1pt] at (100,150) {Stahlbeton};
+    \node[rotate=90, fill=white, inner sep=1pt] at (280,150) {Wärmedämmung};
+
+    % Masskette unten
+    \foreach \x in {0,200,360,380}
+      \draw[hilfslinie] (\x,-5) -- (\x,-50);
+    \draw[mass] (0,-35)   -- node[above] {200} (200,-35);
+    \draw[mass] (200,-35) -- node[above] {160} (360,-35);
+    \draw[mass] (360,-35) -- (380,-35) node[right] {20};
+
+    % Gesamtmass oben
+    \foreach \x in {0,380}
+      \draw[hilfslinie] (\x,305) -- (\x,350);
+    \draw[mass] (0,335) -- node[above] {380} (380,335);
+  \end{tikzpicture}
+  \caption{Wandaufbau im Schnitt, Masse in Millimetern}
+  \label{fig:bemassung}
+\end{figure}
+% <<< fachbemassung
+\quelltext{fachbemassung}
+
+\paket{\texttt{tikz}, dazu \befehl{usetikzlibrary\{arrows.meta, patterns\}}.}
+
+\section{QR-Code}
+
+\texttt{qrcode} erzeugt einen QR-Code direkt beim Kompilieren, ohne Bilddatei. Er eignet sich für Verweise auf Daten oder Webseiten in einer gedruckten Arbeit. Als Empfehlung: die Adresse auch als Text angeben, weil nicht alle den Code scannen können.
+
+\ergebnis
+% >>> fachqr
+\begin{center}
+  \qrcode[height=2cm]{https://ctan.org/pkg/qrcode}\par\smallskip
+  \url{https://ctan.org/pkg/qrcode}
+\end{center}
+% <<< fachqr
+\quelltext{fachqr}
+
+\paket{Ergänzen: \befehl{usepackage\{qrcode\}}.}

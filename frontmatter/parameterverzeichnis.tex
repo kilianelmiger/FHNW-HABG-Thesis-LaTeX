@@ -1,0 +1,31 @@
+% !TeX root = ../main.tex
+% Welches Formelzeichen steht wofür, und wie heisst dieselbe Grösse in der Literatur.
+\addchap{\nameparameters}
+\label{ch:parameterverzeichnis}
+
+\langtext
+  {Das Verzeichnis führt die Formelzeichen in der Schreibweise dieser Arbeit auf. Die mittlere Spalte nennt die Bezeichnung derselben Grösse in der verwendeten Literatur.}
+  {This list gives the symbols as used in this thesis. The middle column gives the notation for the same quantity in the literature.}
+
+% longtable* zählt nicht als Tabelle und steht nicht im Tabellenverzeichnis
+{\small
+\begin{longtable*}{@{}>{\RaggedRight\arraybackslash}p{0.12\textwidth}>{\RaggedRight\arraybackslash}p{0.36\textwidth}>{\RaggedRight\arraybackslash}p{0.46\textwidth}@{}}
+  \toprule
+  \colsymbol & \colliterature & \colmeaning \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \colsymbol & \colliterature & \colmeaning \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endlastfoot
+  \multicolumn{3}{@{}l}{\textbf{\langtext{Beispielgruppe}{Example group}}} \\* % Titel bleibt bei der ersten Zeile
+  \addlinespace
+  $s$ & \langtext{$d$ bei}{$d$ in} \textcite{Muster-2020-Lehrbuch} & \langtext{Strecke}{Distance} \\
+  \addlinespace
+  $t$ & \langtext{$t$, gleiche Schreibweise}{$t$, same notation} & \langtext{Zeit}{Time} \\
+  \addlinespace
+  $v$ & \langtext{$u$ in der Strömungslehre}{$u$ in fluid mechanics} & \langtext{Geschwindigkeit}{Speed}, $v = s/t$ \\
+\end{longtable*}
+}

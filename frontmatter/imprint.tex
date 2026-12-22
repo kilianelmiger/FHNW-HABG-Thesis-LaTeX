@@ -1,0 +1,41 @@
+% !TeX root = ../main.tex
+% Impressum. Alle Angaben kommen aus metadata.tex.
+\thispagestyle{empty}
+\begingroup
+\setparsizes{0pt}{0pt}{0pt plus 1fil}\selectfont % kein Absatzabstand, Zeilen bis zum Rand erlaubt
+\newlength{\personwidth}
+\setlength{\personwidth}{\dimexpr.5\textwidth-1.5em\relax}
+% #1 Rolle, #2 Name, #3 Organisation, #4 Adresse, #5 Mailadresse
+\newcommand{\imprintperson}[5]{%
+  \begin{minipage}[t]{\personwidth}\RaggedRight
+    \ifdefempty{#2}{\mbox{}}{%
+      \textbf{#1}\strut\par\vspace{0.5\baselineskip}%
+      #2\par\imprintline{#3}\imprintline{#4}\imprintmail{#5}}%
+  \end{minipage}}
+\vspace*{\fill}
+{\large\textbf{\labelimprint}\par}
+\vspace{0.8\baselineskip}
+\begin{tabularx}{\textwidth}{@{}>{\itshape\RaggedRight\arraybackslash}p{4cm}@{\hspace{0.5cm}}>{\RaggedRight\arraybackslash}X@{}}
+  \labeltitle:       & \thesistitle \\
+  \iftoggle{showsubtitle}{\labeldocument: & \thesissubtitle \\}{}
+  \labelproject:     & \thesistype \\
+  \labelprogram:     & \studyprogram \\
+  \labelinstitution: & \university, \school \\
+  \labeldate:        & \submissiondate \\
+  \labelkeywords:    & \dockeywords \\
+\end{tabularx}\par
+\vspace{2\baselineskip}
+\begin{minipage}[t]{\textwidth}\RaggedRight
+  \textbf{\roleauthor}\strut\par\vspace{0.5\baselineskip}
+  \authorname\par
+  \imprintline{\authorstreet}\imprintline{\authorcity}\imprintmail{\authormail}
+  \ifdefempty{\authormatriculation}{}{\labelmatriculation: \authormatriculation\par}
+\end{minipage}\par
+\vspace{1.5\baselineskip}
+\imprintperson{\rolesupervisor}{\supervisorname}{\supervisororganisation}{\supervisoraddress}{\supervisormail}\hfill
+\imprintperson{\rolecosupervisor}{\cosupervisorname}{\cosupervisororganisation}{\cosupervisoraddress}{\cosupervisormail}\par
+\vspace{1.5\baselineskip}
+\imprintperson{\roleexpert}{\expertonename}{\expertoneorganisation}{\expertoneaddress}{\expertonemail}\hfill
+\imprintperson{\roleexpert}{\experttwoname}{\experttwoorganisation}{\experttwoaddress}{\experttwomail}\par
+\endgroup
+\clearpage

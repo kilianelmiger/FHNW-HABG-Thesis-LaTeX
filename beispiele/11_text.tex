@@ -1,0 +1,181 @@
+% !TeX root = ../beispiele.tex
+\renewcommand{\beispieldatei}{beispiele/11_text.tex}
+\chapter{Text und Formatierung}
+\label{ch:text}
+
+Der Fliesstext braucht wenig Auszeichnung. Die Beispiele zeigen, was für eine wissenschaftliche Arbeit häufig vorkommt: Hervorhebungen, Listen, Fussnoten, Zitate, Kästen und Webadressen.
+
+\section{Hervorhebungen}
+
+Hervorhebungen machen einen Begriff auffindbar. \befehl{emph} hebt hervor und schaltet in kursivem Text wieder auf aufrecht. Als Empfehlung: \befehl{emph} als übliche Form verwenden, Fett nur für wenige Stichworte, Schreibmaschinenschrift für Dateien und Befehle. Farbe und Unterstreichen sparsam einsetzen, weil sie im Ausdruck oder in Schwarzweiss verloren gehen oder wie Links aussehen.
+
+\ergebnis
+% >>> texthervor
+Ein Fixpunkt ist ein \emph{dauerhaft vermarkter} Punkt.
+\textbf{Wichtig:} Die Datei \texttt{netz.csv} enthält alle Punkte.
+\emph{Im kursiven Text wird \emph{ein Wort} wieder aufrecht.}
+Farbe nur gezielt: \textcolor{blue!60!black}{Neupunkt}.
+% <<< texthervor
+\quelltext{texthervor}
+
+\paket{Keines für \befehl{emph}, \befehl{textbf} und \befehl{texttt}. \texttt{xcolor} für \befehl{textcolor}, bereits geladen.}
+
+\section{Verschachtelte Listen}
+
+\texttt{itemize} setzt Punkte, \texttt{enumerate} Nummern. Listen lassen sich bis zu vier Ebenen tief verschachteln, die Zeichen wechseln von selbst. Mit \texttt{enumitem} lässt sich die Form einer einzelnen Liste in eckigen Klammern ändern, zum Beispiel Buchstaben statt Nummern oder ohne zusätzlichen Abstand zwischen den Punkten.
+
+\ergebnis
+% >>> textlisten
+\begin{enumerate}
+  \item Punkte vermarken
+  \begin{itemize}
+    \item Bolzen in Fels oder Beton
+    \item Pflock im weichen Boden
+  \end{itemize}
+  \item Netz messen
+  \begin{enumerate}[label=\alph*), noitemsep]
+    \item Richtungen und Distanzen
+    \item Höhenunterschiede
+  \end{enumerate}
+  \item Netz ausgleichen
+\end{enumerate}
+% <<< textlisten
+\quelltext{textlisten}
+
+\paket{Ergänzen: \befehl{usepackage\{enumitem\}}, nur für die Optionen in eckigen Klammern nötig.}
+
+\section{Beschreibungsliste}
+
+Eine Beschreibungsliste erklärt Begriffe, ähnlich wie ein Glossar im Text. Ohne Optionen steht der Begriff fett am Zeilenanfang und der Text läuft direkt weiter. Mit \texttt{enumitem} stehen alle Erklärungen bündig untereinander, \texttt{leftmargin} legt die Breite der Begriffsspalte fest.
+
+\ergebnis
+% >>> textbeschreibung
+\begin{description}[style=nextline, leftmargin=3cm]
+  \item[Fixpunkt] Punkt mit bekannten Koordinaten, die sich nicht ändern.
+  \item[Neupunkt] Punkt, dessen Koordinaten die Messung erst bestimmt.
+  \item[Kontrollpunkt] Punkt, der nur zur Prüfung dient und nicht in die
+    Berechnung eingeht.
+\end{description}
+% <<< textbeschreibung
+\quelltext{textbeschreibung}
+
+\paket{Ergänzen: \befehl{usepackage\{enumitem\}} für \texttt{style} und \texttt{leftmargin}. Die Umgebung selbst braucht kein Paket.}
+
+\section{Fussnoten}
+
+Eine Fussnote nimmt eine Nebenbemerkung auf, die den Lesefluss stören würde. Im Beispiel steht \befehl{footnote} direkt nach dem Satzzeichen, ohne Leerzeichen davor. LaTeX nummeriert die Fussnoten und setzt ihren Text an den Fuss der Seite. Als Empfehlung: Fussnoten sparsam verwenden und Belege mit \befehl{parencite} in den Text setzen, siehe \cref{ch:zitieren}.
+
+\ergebnis
+% >>> textfussnote
+Die Messung fand bei bedecktem Himmel statt.\footnote{Die Temperatur lag
+zwischen \qty{8}{\degreeCelsius} und \qty{11}{\degreeCelsius}.}
+Bei Sonnenschein wären die Abweichungen grösser gewesen.
+% <<< textfussnote
+\quelltext{textfussnote}
+
+\paket{Kein zusätzliches Paket nötig. Die Fussnote steht am Ende dieser Seite oder der nächsten.}
+
+\section{Längere wörtliche Zitate}
+
+Kurze Zitate stehen mit \befehl{enquote} im Satz. Längere Zitate setzt \texttt{displayquote} als eingerückten Block ohne Anführungszeichen. Der Beleg kommt mit \befehl{cite} in eckigen Klammern dazu, die runden Klammern ergänzt \texttt{csquotes} selbst. Das Zitat hier ist erfunden, wie die Quelle.
+
+\ergebnis
+% >>> textzitat
+Nach \textcite[45]{Muster-2020-Lehrbuch} ist ein Messwert \enquote{ohne
+Unsicherheit nur bedingt brauchbar}. Ausführlicher heisst es dort:
+\begin{displayquote}[{\cite[45]{Muster-2020-Lehrbuch}}]
+  Ein Messwert ohne Angabe seiner Unsicherheit ist für die weitere
+  Verwendung nur bedingt brauchbar. Erst die Unsicherheit zeigt, wie weit
+  man ihm trauen darf und ob ein Unterschied zu einem zweiten Wert
+  bedeutsam ist.
+\end{displayquote}
+% <<< textzitat
+\quelltext{textzitat}
+
+\paket{\texttt{csquotes} und \texttt{biblatex}, bereits geladen.}
+
+\section{Hinweis- und Merkkästen}
+
+Ein farbiger Kasten hebt einen Hinweis oder eine Merkregel vom Fliesstext ab. Als Empfehlung: Kästen in Anleitungen und Berichten für die Praxis einsetzen, in einer Thesis nur sparsam. \texttt{tcolorbox} zeichnet Rahmen, Titel und Hintergrund. Die Farben sind frei wählbar.
+
+\ergebnis
+% >>> textkasten
+\begin{tcolorbox}[colback=blue!5, colframe=blue!50!black, title=Hinweis]
+  Vor der Abgabe den Schalter \texttt{showcomments} auf \texttt{false} setzen.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=orange!8, colframe=orange!70!black,
+    title=Merke, fonttitle=\bfseries]
+  Jeder Messwert braucht eine Einheit und eine Angabe zur Unsicherheit.
+\end{tcolorbox}
+% <<< textkasten
+\quelltext{textkasten}
+
+\paket{Ergänzen: \befehl{usepackage\{tcolorbox\}}.}
+
+\section{Randnotizen}
+
+Eine Randnotiz steht neben der Zeile, zu der sie gehört, zum Beispiel ein Stichwort zum schnellen Finden. Der Rand der Vorlage ist nur \qty{25}{\milli\metre} breit. Deshalb legt das Beispiel eine schmale Notizbreite fest und setzt die Notiz klein. Als Empfehlung: längere Bemerkungen als Fussnote setzen.
+
+\ergebnis
+% >>> textrand
+\setlength{\marginparwidth}{19mm} % passt in den Rand von 25 mm
+\setlength{\marginparsep}{3mm}
+\renewcommand*{\marginfont}{\footnotesize\RaggedRight}
+Die Höhen beziehen sich auf das Landeshöhennetz.\marginnote{Bezugs\-rahmen
+beachten} Ältere Pläne verwenden oft einen anderen Bezug, die Werte
+unterscheiden sich dann um einige Zentimeter.
+% <<< textrand
+\quelltext{textrand}
+
+\paket{Ergänzen: \befehl{usepackage\{marginnote\}}. Die drei Einstellungen gehören in der eigenen Arbeit in die Präambel.}
+
+\section{Zweispaltiger Abschnitt}
+
+Ein Abschnitt in zwei Spalten spart Platz bei kurzen Absätzen oder Listen, zum Beispiel einem Merkblatt im Anhang. \texttt{multicols} verteilt den Text gleichmässig auf die Spalten. Gewöhnliche Gleitumgebungen wie \texttt{figure} und \texttt{table} sind darin nicht vorgesehen, nur ihre Sternformen über die ganze Seitenbreite.
+
+\ergebnis
+% >>> textspalten
+\begin{multicols}{2}
+  Vor der Messung werden alle Instrumente geprüft und die Batterien
+  geladen. Das Stativ steht fest, die Libelle ist eingespielt.
+
+  Nach der Messung werden die Daten gesichert, bevor das Instrument
+  ausgeschaltet wird. Ein kurzer Vermerk im Feldbuch hält Wetter und
+  Besonderheiten fest.
+\end{multicols}
+% <<< textspalten
+\quelltext{textspalten}
+
+\paket{Ergänzen: \befehl{usepackage\{multicol\}}. Es gehört zum Grundbestand von LaTeX.}
+
+\section{Webadressen und Links}
+
+\befehl{url} setzt eine Webadresse in Schreibmaschinenschrift und bricht sie bei Bedarf an sinnvollen Stellen um. \befehl{href} macht einen beliebigen Text zum Link. In der Vorlage sind Links klickbar, aber nicht farbig markiert. Als Empfehlung: Wichtige Adressen ausschreiben, damit sie auch im Ausdruck lesbar sind. Quellen gehören ins Literaturverzeichnis, siehe \cref{ch:zitieren}.
+
+\ergebnis
+% >>> textlink
+Die Dokumentation steht unter \url{https://ctan.org/pkg/siunitx}.
+Kürzer im Satz: die \href{https://ctan.org/pkg/siunitx}{Seite des Pakets}.
+% <<< textlink
+\quelltext{textlink}
+
+\paket{\texttt{hyperref} und \texttt{xurl}, bereits geladen.}
+
+\section{Anführungszeichen, Striche und Abstände}
+
+Einige Zeichen setzt LaTeX nur richtig, wenn man sie richtig eingibt. \befehl{enquote} wählt die Anführungszeichen der Sprache, in der Vorlage die Schweizer Form. Zwei Bindestriche ergeben den Strich für Bereiche und Einschübe. Die Tilde ist ein Leerzeichen ohne Zeilenumbruch, \texttt{\textbackslash,} ein schmales. \texttt{\textbackslash-} zeigt eine mögliche Trennstelle.
+
+\ergebnis
+% >>> texttypo
+\begin{itemize}
+  \item \enquote{Zitat}, darin \enquote{ein \enquote{inneres} Zitat}
+  \item Bereich: Seiten 12--15 und \qtyrange{5}{10}{\metre}
+  \item Einschub: Das Netz -- vier Punkte -- ist klein.
+  \item Kein Umbruch: Abb.~3, S.~12 und z.\,B.
+  \item Trennstelle: Vermessungs\-ingenieurinnen
+\end{itemize}
+% <<< texttypo
+\quelltext{texttypo}
+
+\paket{\texttt{csquotes}, bereits geladen. Die Striche und Abstände brauchen kein Paket.}

@@ -1,0 +1,66 @@
+% !TeX root = ../beispiele.tex
+\renewcommand{\beispieldatei}{beispiele/06_zitieren.tex}
+\chapter{Zitieren}
+\label{ch:zitieren}
+
+Die Vorlage zitiert nach APA. Alle Quellen stehen in einer \texttt{.bib}-Datei, die in \texttt{metadata.tex} eingetragen ist. Das Literaturverzeichnis enthält automatisch nur, was im Text zitiert ist. Die beiden Quellen von «Muster» und «Beispiel» sind erfunden.
+
+\section{Zitat in Klammern und im Satz}
+
+\befehl{parencite} setzt den ganzen Beleg in Klammern, im Beispiel am Satzende vor dem Punkt. \befehl{textcite} macht den Namen zum Teil des Satzes, nur das Jahr steht in Klammern. Zwischen Text und \befehl{parencite} steht ein Leerzeichen.
+
+\ergebnis
+% >>> zitform
+Der Aufbau folgt einem bekannten Schema \parencite{Muster-2020-Lehrbuch}.
+Das zeigen auch \textcite{Beispiel-2022-Artikel} in ihrem Artikel.
+% <<< zitform
+\quelltext{zitform}
+
+\paket{\texttt{biblatex} mit dem Stil \texttt{apa}, bereits geladen.}
+
+\section{Seitenangabe und mehrere Quellen}
+
+Als Empfehlung: Bei wörtlichen Zitaten und bei Aussagen aus einem Buch die Seitenzahl angeben. Sie steht in eckigen Klammern vor dem Schlüssel. Bei einer reinen Zahl oder einem Bereich ergänzt \texttt{biblatex} die Abkürzung für «Seite» selbst. Ein zweites Klammerpaar davor nimmt einen Zusatz wie «vgl.» auf. \befehl{parencites} erlaubt eine eigene Seitenzahl für jede Quelle.
+
+\ergebnis
+% >>> zitseite
+\begin{itemize}
+  \item Eine Seite: \parencite[12]{Muster-2020-Lehrbuch}
+  \item Mehrere Seiten: \parencite[12--15]{Muster-2020-Lehrbuch}
+  \item Mit Zusatz: \parencite[vgl.][12]{Muster-2020-Lehrbuch}
+  \item Nur Zusatz: \parencite[vgl.][]{Muster-2020-Lehrbuch}
+  \item Mehrere Quellen:
+    \parencite{Muster-2020-Lehrbuch,Beispiel-2022-Artikel}
+  \item Mehrere Quellen mit Seiten:
+    \parencites[12]{Muster-2020-Lehrbuch}[47]{Beispiel-2022-Artikel}
+\end{itemize}
+% <<< zitseite
+\quelltext{zitseite}
+
+\paket{\texttt{biblatex}, bereits geladen.}
+
+\section{Eintragstypen in der .bib-Datei}
+
+Jeder Eintrag beginnt mit einem Typ und einem Schlüssel, über den er zitiert wird. Der Typ bestimmt, wie die Quelle im Literaturverzeichnis aussieht. Wer Zotero verwendet, muss die Einträge nicht selbst schreiben. Eine Organisation als Autorin steht in doppelten geschweiften Klammern, damit sie nicht in Vor- und Nachname zerlegt wird. Als Empfehlung: Einträge aus Zotero kontrollieren, und fehlen Autorin, Autor oder Jahr in der Quelle, das Feld weglassen statt etwas zu ergänzen.
+
+\ergebnis
+% >>> zittypen
+\begin{itemize}
+  \item Artikel: \parencite{Beispiel-2022-Artikel}
+  \item Buch: \parencite{Muster-2020-Lehrbuch}
+  \item Norm: \parencite{ISO-690-2021}
+  \item Webseite mit Namen: \parencite{Wright-2026-siunitx}
+  \item Webseite ohne Namen und Jahr: \parencite{TeXFAQ-overfull}
+  \item Software: \parencite{Collins-2026-latexmk}
+\end{itemize}
+% <<< zittypen
+\quelltext{zittypen}
+
+\mindestplatz{6cm}
+So sehen die Einträge dazu aus, zuerst Buch und Artikel, danach Norm, Webseiten und Software. Wie sie gesetzt werden, zeigt das Literaturverzeichnis am Schluss.
+
+% Zeilennummern nachführen, falls sich beispiel.bib ändert
+\quellzeilen{2}{18}{bib/beispiel.bib}
+\quellzeilen{21}{53}{bib/beispiel.bib}
+
+\paket{\texttt{biblatex}, bereits geladen. Für Normen verwendet diese Sammlung den Typ \texttt{report} mit der Normnummer im Feld \texttt{number}.}

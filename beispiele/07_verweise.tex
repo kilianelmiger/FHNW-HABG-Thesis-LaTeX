@@ -1,0 +1,67 @@
+% !TeX root = ../beispiele.tex
+\renewcommand{\beispieldatei}{beispiele/07_verweise.tex}
+\chapter{Verweise und Verzeichnisse}
+\label{ch:verweise}
+
+\section{Querverweise}
+\label{sec:querverweise}
+
+\befehl{label} gibt einer Stelle einen Namen, \befehl{cref} schreibt die Bezeichnung samt Nummer. Kommt vorne ein Kapitel dazu, stimmen alle Verweise nach dem nächsten Kompilieren wieder. Am Satzanfang steht \befehl{Cref}. Als Empfehlung: Nummern nie von Hand tippen und Namen mit Vorsilbe wählen, zum Beispiel \texttt{fig:}, \texttt{tab:}, \texttt{eq:}, \texttt{sec:} und \texttt{lst:}.
+
+\ergebnis
+% >>> verwcref
+\Cref{ch:abbildungen} behandelt Abbildungen. Mehrere Ziele fasst
+\verb|\cref| zusammen: \cref{fig:vorher,fig:nachher} sowie
+\cref{eq:mittelwert,tab:einfach}. Einen Bereich setzt
+\crefrange{tab:einfach}{tab:breit}. Die Seite dazu nennt
+\cpageref{tab:einfach}.
+% <<< verwcref
+\quelltext{verwcref}
+
+\paket{\texttt{cleveref}, bereits geladen. Es steht in \texttt{preamble/packages.tex} bewusst nach \texttt{hyperref}. Eigene Pakete deshalb weiter oben im Block «Häufig gebraucht» einfügen.}
+
+\section{Abkürzungen}
+\label{sec:abkuerzungen}
+
+Eine Abkürzung wird einmal erfasst, danach übernimmt LaTeX die Arbeit: \befehl{gls} schreibt sie beim ersten Mal aus und danach nur noch kurz. Im Abkürzungsverzeichnis erscheinen nur Abkürzungen, die im Text vorkommen. Für die Mehrzahl gibt es \befehl{glspl}. Braucht das Deutsche eine andere Form als ein angehängtes s, wird sie beim Eintrag angegeben.
+
+So sieht der Eintrag aus. In der eigenen Arbeit steht er in \texttt{frontmatter/abkuerzungen.tex}:
+\quelltext[beispiele/abkuerzungen_beispiele.tex]{abkeintrag}
+
+\ergebnis
+% >>> verwgls
+Beim ersten Mal steht \gls{gnss}, danach nur noch \gls{gnss}.
+In der Mehrzahl heisst es \glspl{dgm}, später nur noch \glspl{dgm}.
+Eine Form lässt sich auch erzwingen: \acrlong{gnss} oder \acrshort{gnss}.
+% <<< verwgls
+\quelltext{verwgls}
+
+Das Verzeichnis dieser Sammlung steht am Schluss vor der Literatur.
+
+\paket{\texttt{glossaries}, bereits geladen. Das Verzeichnis braucht den Schalter \texttt{showabbreviations} in \texttt{main.tex}.}
+
+\section{Parameterverzeichnis ergänzen}
+
+Das Parameterverzeichnis hält fest, welches Formelzeichen wofür steht und wie dieselbe Grösse in der Literatur heisst. Es wird von Hand in \path{frontmatter/parameterverzeichnis.tex} geführt. Für ein neues Zeichen kommen zwei Zeilen dazu, eine für den Abstand und eine mit drei Spalten. Der Titel einer Gruppe endet mit \texttt{\textbackslash\textbackslash*}, damit er nicht allein am Seitenende steht.
+
+\ergebnis
+{\small
+\begin{longtable*}{@{}>{\RaggedRight\arraybackslash}p{0.12\textwidth}>{\RaggedRight\arraybackslash}p{0.36\textwidth}>{\RaggedRight\arraybackslash}p{0.46\textwidth}@{}}
+  \toprule
+  \colsymbol & \colliterature & \colmeaning \\
+  \midrule
+  \endfirsthead
+  \bottomrule
+  \endlastfoot
+% >>> verwparameter
+  \multicolumn{3}{@{}l}{\textbf{Neue Gruppe}} \\*
+  \addlinespace
+  $\bar{x}$ & $\mu$ bei \textcite{Muster-2020-Lehrbuch} & Mittelwert der Messreihe \\
+  \addlinespace
+  $s$ & gleiche Schreibweise & Standardabweichung \\
+% <<< verwparameter
+\end{longtable*}
+}
+\quelltext{verwparameter}
+
+\paket{\texttt{longtable} und \texttt{booktabs}, bereits geladen.}

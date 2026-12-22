@@ -1,0 +1,326 @@
+% !TeX root = ../beispiele.tex
+% Befehle für die Darstellung der Beispiele. Für die eigene Arbeit nicht nötig.
+%
+% Jedes Beispiel steht nur einmal im Quelltext, zwischen zwei Marken:
+%   % >>> name
+%   ... Beispiel ...
+%   % <<< name
+% LaTeX setzt es dort ganz normal. \quelltext{name} druckt danach dieselben
+% Zeilen aus derselben Datei ab. Ergebnis und Quelltext stimmen so immer überein.
+
+\newcommand{\beispieldatei}{} % jede Themendatei setzt hier ihren eigenen Pfad
+
+\lstdefinestyle{beispiel}{
+  language=[LaTeX]TeX,
+  basicstyle=\linespread{1}\ttfamily\footnotesize, % einfacher Zeilenabstand spart Platz
+  numbers=none,
+  columns=fullflexible,            % Text lässt sich ohne zusätzliche Leerzeichen kopieren
+  upquote=true,
+  keywordstyle=\color{blue!60!black},
+  texcsstyle=*\color{blue!60!black},
+  commentstyle=\color{green!40!black},
+  xleftmargin=4pt,
+  xrightmargin=4pt,
+  framexleftmargin=4pt,
+  framexrightmargin=4pt,
+  % wie in preamble/macros.tex, dazu die Anführungszeichen
+  literate={ä}{{\"a}}1 {ö}{{\"o}}1 {ü}{{\"u}}1 {Ä}{{\"A}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1
+           {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1
+}
+
+% Neue Seite beginnen, wenn weniger als #1 Platz bleibt (wie das Paket needspace).
+% \penalty-100 lässt TeX zuerst eine volle Seite umbrechen, damit \pagetotal stimmt.
+\newcommand{\mindestplatz}[1]{%
+  \par\penalty-100
+  \begingroup
+  \dimen0=\dimexpr#1\relax
+  \dimen2=\dimexpr\pagegoal-\pagetotal\relax
+  \ifdim\dimen0>\dimen2
+    \ifdim\dimen2>0pt\vfil\fi
+    \penalty-10000
+  \fi
+  \endgroup}
+
+% Überschrift «Ergebnis», wahlweise mit Mindestplatz: \ergebnis[8cm]
+\newcommand{\ergebnis}[1][3cm]{%
+  \mindestplatz{#1}\medskip\noindent\textbf{Ergebnis}\par\nopagebreak
+  \vorschaustart\nopagebreak}
+
+% Auszug: \auszug{Datei}{name} schreibt die Zeilen zwischen «% >>> name» und
+% «% <<< name» in die Hilfsdatei build/beispiele.qtx. TeX liest dazu jede Zeile
+% unverändert mit \readline. Das ist viel schneller, als listings die ganze
+% Datei durchsuchen zu lassen.
+\makeatletter
+\newread\qt@ein
+\newwrite\qt@aus
+\newif\ifqt@drin
+\newif\ifqt@weiter
+\newcommand*{\qt@datei}{\jobname.qtx}
+\newcommand*{\qt@marke}[2]{% #1 Zeichen, #2 Name, Ergebnis in \qt@m
+  \edef\qt@m{\@percentchar\space#1#1#1\space#2}%
+  \edef\qt@m{\detokenize\expandafter{\qt@m}}}
+\newcommand*{\auszug}[2]{%
+  \begingroup
+  \endlinechar=-1
+  \qt@marke{>}{#2}\let\qt@anfang\qt@m
+  \qt@marke{<}{#2}\let\qt@ende\qt@m
+  \immediate\openout\qt@aus=\qt@datei\relax
+  \openin\qt@ein=#1\relax
+  \ifeof\qt@ein
+    \PackageWarning{beispiele}{Datei #1 nicht gefunden}%
+  \fi
+  \qt@drinfalse \qt@weitertrue
+  \loop
+    \ifeof\qt@ein
+      \qt@weiterfalse
+    \else
+      \readline\qt@ein to\qt@zeile
+      % Marke am Zeilenende, \relax verhindert Treffer bei name2 statt name
+      \ifqt@drin
+        \edef\qt@tmp{\noexpand\in@{\qt@ende\relax}{\qt@zeile\relax}}\qt@tmp
+        \ifin@ \qt@weiterfalse \else \immediate\write\qt@aus{\qt@zeile}\fi
+      \else
+        \edef\qt@tmp{\noexpand\in@{\qt@anfang\relax}{\qt@zeile\relax}}\qt@tmp
+        \ifin@ \qt@drintrue \fi
+      \fi
+    \fi
+    \ifqt@weiter\repeat
+  \closein\qt@ein
+  \immediate\closeout\qt@aus
+  \ifqt@drin\else
+    \PackageWarning{beispiele}{Marke >>> #2 in #1 nicht gefunden}%
+  \fi
+  \endgroup}
+\newcommand*{\auszugsetzen}[1]{\lstinputlisting[style=beispiel,#1]{\qt@datei}}
+\makeatother
+
+% Quelltext aus der Themendatei: \quelltext{name}
+% Aus einer anderen Datei: \quelltext[Pfad]{name}
+% \lstinputlisting statt \codefile, weil \codefile jedes Mal die ganze Datei
+% umwandelt und das Kompilieren stark bremst. Ausser Umlauten und «» sind deshalb
+% im abgedruckten Quelltext keine Sonderzeichen erlaubt.
+\newcommand{\quelltext}[2][\beispieldatei]{%
+  \FloatBarrier
+  \vorschauende
+  \auszug{#1}{#2}%
+  \setbox\quelltextbox\vbox{\auszugsetzen{}}%
+  \quelltextsetzen{\textbf{Quelltext}}}
+
+% Kurzes Beispiel: links das Ergebnis, rechts der Quelltext zwischen den Marken
+%   \begin{kurzbeispiel}{name}
+%   % >>> name
+%   ... Beispiel ...
+%   % <<< name
+%   \end{kurzbeispiel}
+\NewDocumentEnvironment{kurzbeispiel}{m}
+  {\par\smallskip\noindent
+   \begin{minipage}[t]{0.42\textwidth}\vspace{0pt}\setlength{\parskip}{4pt}%
+     \RaggedRight} % Flattersatz, in der schmalen Spalte ohne grosse Lücken
+  {\end{minipage}\hfill
+   \begin{minipage}[t]{0.55\textwidth}\vspace{0pt}%
+     \auszug{\beispieldatei}{#1}%
+     \auszugsetzen{aboveskip=0pt, belowskip=0pt}%
+   \end{minipage}\par\medskip}
+
+% Zeilen einer anderen Datei: \quellzeilen{erste}{letzte}{Pfad}
+\newcommand{\quellzeilen}[3]{%
+  \setbox\quelltextbox\vbox{\lstinputlisting[style=beispiel,firstline=#1,lastline=#2]{#3}}%
+  \quelltextsetzen{\textbf{Quelltext} aus \path{#3}}}
+
+% Das Listing wird zuerst in eine Box gesetzt. Ein kurzes Listing bleibt
+% zusammen mit seiner Überschrift auf einer Seite, ein langes darf umbrechen.
+\newsavebox{\quelltextbox}
+\newcommand{\quelltextsetzen}[1]{%
+  \ifdim\dimexpr\ht\quelltextbox+\dp\quelltextbox\relax<0.22\textheight
+    \mindestplatz{\dimexpr\ht\quelltextbox+\dp\quelltextbox+1.5cm\relax}%
+    \medskip\noindent#1\par\nopagebreak
+    \box\quelltextbox
+  \else
+    \mindestplatz{5cm}%
+    \medskip\noindent#1\par\nopagebreak
+    \unvbox\quelltextbox
+  \fi}
+
+% \raggedright statt \RaggedRight, damit lange Befehle ganz auf die nächste Zeile rutschen
+\newcommand{\paket}[1]{{\par\noindent\raggedright\textbf{Paket:} #1\par}}
+\newcommand{\befehl}[1]{\texttt{\textbackslash #1}}
+
+% ------------------------------------------------------------ Bildübersicht
+% Jedes Beispiel merkt sich beim Setzen, wo sein Ergebnis auf der Seite steht
+% (\vorschaustart in \ergebnis, \vorschauende in \quelltext). Die Angaben
+% landen in build/beispiele.aux. Beim nächsten Lauf schneidet \bilduebersicht
+% genau diese Stellen aus dem PDF des vorigen Laufs aus. latexmk legt das PDF
+% nach jedem Lauf neben beispiele.tex. pdfTeX schreibt gleichzeitig nach build/
+% und sucht dort zuerst, deshalb der Pfad ../beispiele.pdf (von build/ aus).
+% Ohne PDF oder ohne Angaben erscheint ein grauer Platzhalter.
+%
+% Damit latexmk nicht endlos neu kompiliert, muss das PDF bei gleichem Inhalt
+% Byte für Byte gleich bleiben: kein Datum, keine zufällige Kennung.
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+
+\makeatletter
+\newcommand*{\bsp@pdf}{../beispiele.pdf}
+\newcounter{bsp}
+\newif\ifbsp@offen
+\newcommand*{\bsp@kapitel}{}
+\newcommand*{\bsp@abschnitt}{}
+\newcommand*{\bsp@letzterabschnitt}{}
+\newcommand*{\bsp@liste}{}
+% Titel von Kapitel und Abschnitt mitlesen
+\pretocmd{\chaptermark}{\gdef\bsp@kapitel{#1}}{}%
+  {\PackageWarningNoLine{beispiele}{\string\chaptermark\space nicht erweitert}}
+\newcommand*{\bsp@anker}{}
+\pretocmd{\sectionmark}{\gdef\bsp@abschnitt{#1}\xdef\bsp@anker{\@currentHref}}{}%
+  {\PackageWarningNoLine{beispiele}{\string\sectionmark\space nicht erweitert}}
+
+% Einträge in die aux-Datei, Seite und Position werden beim Ausgeben der Seite bestimmt
+\newcommand*{\bsp@schreibe}[1]{\protected@write\@auxout{}{#1}}
+
+% Anfang eines Ergebnisses, je Abschnitt nur einmal
+\newcommand*{\vorschaustart}{%
+  \ifbsp@offen\else
+    \edef\bsp@tmp{\thesection}%
+    \ifx\bsp@tmp\bsp@letzterabschnitt\else
+      \global\let\bsp@letzterabschnitt\bsp@tmp
+      \global\bsp@offentrue
+      \stepcounter{bsp}%
+      \immediate\write\@auxout{\string\bspeintrag{\thebsp}%
+        {\detokenize\expandafter{\bsp@kapitel}}%
+        {\detokenize\expandafter{\bsp@abschnitt}}{\bsp@anker}}%
+      \pdfsavepos
+      \bsp@schreibe{\string\bspstart{\thebsp}{\thepage}{\noexpand\the\pdflastypos}}%
+    \fi
+  \fi}
+% Ende eines Ergebnisses
+\newcommand*{\vorschauende}{%
+  \ifbsp@offen
+    \global\bsp@offenfalse
+    \pdfsavepos
+    \bsp@schreibe{\string\bspende{\thebsp}{\thepage}{\noexpand\the\pdflastypos}}%
+  \fi}
+% Ergebnis auf der nächsten Seite, die ganz gezeigt wird (eingebundene PDF, Querformat).
+% Optional die Drehung der Vorschau in Grad, \vorschauseite[90]. Für eine Seite
+% im Querformat nicht nötig, pdfTeX übernimmt deren Drehung selbst.
+\newcommand*{\vorschauseite}[1][0]{%
+  \vorschaustart
+  \ifbsp@offen
+    \global\bsp@offenfalse
+    \bsp@schreibe{\string\bspseite{\thebsp}{\noexpand\the\numexpr\noexpand\value{page}+1\relax}{#1}}%
+  \fi}
+
+% Lesen der aux-Datei
+\newcommand*{\bspeintrag}[4]{\g@addto@macro\bsp@liste{\bsp@zeige{#1}{#2}{#3}{#4}}}
+\newcommand*{\bspstart}[3]{\csgdef{bsp@s@#1}{{#2}{#3}}}
+\newcommand*{\bspende}[3]{\csgdef{bsp@e@#1}{{#2}{#3}}}
+\newcommand*{\bspseite}[3]{\csgdef{bsp@g@#1}{#2}\csgdef{bsp@w@#1}{#3}}
+\AtEndDocument{\renewcommand*{\bspeintrag}[4]{}} % aux wird am Schluss nochmals gelesen
+
+% Masse der Übersicht
+\newlength{\bsp@breite}  \setlength{\bsp@breite}{25mm}   % sechs Spalten
+\newlength{\bsp@hoehe}   \setlength{\bsp@hoehe}{17mm}
+\newlength{\bsp@abstand} \setlength{\bsp@abstand}{1.9mm}
+\newcommand*{\bsp@pdfseiten}{0}
+\newcommand*{\bsp@letzteskapitel}{}
+
+\newcommand*{\bilduebersicht}{%
+  \begingroup
+  \IfFileExists{\bsp@pdf}{%
+    \sbox\z@{\includegraphics[page=1,width=1mm]{\bsp@pdf}}%
+    \xdef\bsp@pdfseiten{\the\pdflastximagepages}}{}%
+  \setlength{\parskip}{3mm}%
+  \setstretch{1}%
+  \noindent\RaggedRight
+  \bsp@liste
+  \par\endgroup}
+
+\newcommand*{\bsp@zeige}[4]{%
+  \def\bsp@k{#2}%
+  \ifx\bsp@k\bsp@letzteskapitel\else
+    \global\let\bsp@letzteskapitel\bsp@k
+    \par\vspace{2mm}{\bfseries #2\par}\nopagebreak\vspace{-2mm}\noindent
+  \fi
+  \ignorespaces
+  \begin{minipage}[t]{\bsp@breite}%
+    \centering
+    \hyperlink{#4}{\bsp@bild{#1}}\par\vspace{1mm}%
+    % \hspace{0pt}: sonst trennt TeX das erste Wort nie
+    {\scriptsize\RaggedRight\hspace{0pt}#3, S.\,\bsp@seite{#1}\par}%
+  \end{minipage}\allowbreak\hspace{\bsp@abstand}}
+
+% Seitenzahl, die neben der Vorschau steht
+\newcommand*{\bsp@seite}[1]{%
+  \ifcsdef{bsp@g@#1}{\csuse{bsp@g@#1}}{%
+    \ifcsdef{bsp@s@#1}{\expandafter\expandafter\expandafter\@firstoftwo\csname bsp@s@#1\endcsname}{?}}}
+
+% Vorschaubild: ausgeschnittener Bereich, ganze Seite oder Platzhalter
+\newcommand*{\bsp@bild}[1]{%
+  \setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}%
+  \parbox[c][\bsp@hoehe][c]{\bsp@breite}{\centering
+    \ifcsdef{bsp@g@#1}% ganze Seite, ohne Ausschnitt
+      {\edef\bsp@tmp{{\csuse{bsp@g@#1}}{}{\csuse{bsp@w@#1}}}%
+       \expandafter\bsp@zeigebild\bsp@tmp}%
+      {\ifcsdef{bsp@s@#1}{\ifcsdef{bsp@e@#1}%
+        {\edef\bsp@tmp{\csuse{bsp@s@#1}\csuse{bsp@e@#1}}%
+         \expandafter\bsp@zuschnitt\bsp@tmp}%
+        {\bsp@platzhalter}}{\bsp@platzhalter}}}}
+
+% #1 Seite und #2 Höhe (sp) des Anfangs, #3 Seite und #4 Höhe des Endes
+% Satzspiegel in Koordinaten der Seite, Ursprung unten links. Zu Beginn
+% bestimmt, weil \textwidth in der minipage der Übersicht anders ist.
+\newlength{\bsp@oben}  \newlength{\bsp@unten}
+\newlength{\bsp@links} \newlength{\bsp@rechts}
+\AtBeginDocument{%
+  \setlength{\bsp@oben}{\dimexpr\paperheight-1in-\voffset-\topmargin-\headheight-\headsep\relax}%
+  \setlength{\bsp@unten}{\dimexpr\bsp@oben-\textheight\relax}%
+  \setlength{\bsp@links}{\dimexpr1in+\hoffset+\oddsidemargin-3mm\relax}%
+  \setlength{\bsp@rechts}{\dimexpr1in+\hoffset+\oddsidemargin+\textwidth+3mm\relax}}
+
+\newcommand*{\bsp@zuschnitt}[4]{%
+  \begingroup
+  \dimen4=\bsp@oben \dimen6=\bsp@unten
+  \dimen@=#2sp \dimen@ii=#4sp
+  \ifnum#1=#3\relax
+    \def\bsp@p{#1}%
+  \else
+    % Ergebnis beginnt erst auf der nächsten Seite oder läuft hinüber
+    \ifdim\dimexpr\dimen4-\dimen@ii\relax<25mm
+      \def\bsp@p{#1}\dimen@ii=\dimen6
+    \else
+      \def\bsp@p{#3}\dimen@=\dimen4
+    \fi
+  \fi
+  % mindestens 12 mm hoch, sonst wird die Vorschau ein dünner Strich
+  \ifdim\dimexpr\dimen@-\dimen@ii\relax<12mm \dimen@=\dimexpr\dimen@ii+12mm\relax\fi
+  \edef\bsp@vp{\the\bsp@links\space\the\dimen@ii\space
+    \the\bsp@rechts\space\the\dimexpr\dimen@-0.7mm\relax}%
+  \bsp@zeigebild{\bsp@p}{\bsp@vp}{0}%
+  \endgroup}
+
+% #1 Seite, #2 Ausschnitt (leer: ganze Seite), #3 Drehung
+% Eine Seite im Querformat zeigt pdfTeX schon richtig gedreht, ohne Angabe.
+\newcommand*{\bsp@zeigebild}[3]{%
+  \ifnum#1>\bsp@pdfseiten\relax
+    \bsp@platzhalter
+  \else
+    \if\relax\detokenize{#2}\relax
+      \def\bsp@ausschnitt{}%
+    \else
+      \edef\bsp@ausschnitt{viewport=#2,clip,}%
+    \fi
+    \ifnum#3=0
+      \edef\bsp@opt{page=#1,\bsp@ausschnitt
+        width=\the\dimexpr\bsp@breite-0.8pt\relax,
+        height=\the\dimexpr\bsp@hoehe-0.8pt\relax,keepaspectratio}%
+    \else % gedreht: zuerst drehen, dann die Gesamthöhe vorgeben
+      \edef\bsp@opt{page=#1,\bsp@ausschnitt angle=#3,
+        totalheight=\the\dimexpr\bsp@hoehe-0.8pt\relax}%
+    \fi
+    \fcolorbox{black!25}{white}{\expandafter\includegraphics\expandafter[\bsp@opt]{\bsp@pdf}}%
+  \fi}
+
+\newcommand*{\bsp@platzhalter}{%
+  \fcolorbox{black!25}{black!5}{\parbox[c][\bsp@hoehe][c]{\bsp@breite}{\centering
+    \scriptsize\color{black!50}Vorschau\\nach dem\\nächsten Lauf}}}
+\makeatother

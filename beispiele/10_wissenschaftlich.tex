@@ -1,0 +1,127 @@
+% !TeX root = ../beispiele.tex
+\renewcommand{\beispieldatei}{beispiele/10_wissenschaftlich.tex}
+\chapter{Wissenschaftlich schreiben mit LaTeX}
+\label{ch:wissenschaftlich}
+
+Eine wissenschaftliche Arbeit soll nachvollziehbar sein: Jede Zahl, jede Abbildung und jede Quelle lässt sich finden und prüfen. LaTeX unterstützt das, weil der Text als Quelltext vorliegt und LaTeX Nummern, Verweise und Verzeichnisse selbst erzeugt. Die neun Punkte dieses Kapitels zeigen, wo das beim Schreiben hilft. Zu jedem Punkt steht links ein kleines Ergebnis und rechts der Quelltext dazu. Ein Verweis führt zum ausführlichen Beispiel.
+
+Was als Empfehlung gekennzeichnet ist, beruht auf Erfahrung und ist keine Vorgabe. Massgebend sind die Vorgaben der jeweiligen Arbeit.
+
+\section{Verweise}
+
+Nummern von Kapiteln, Abbildungen, Tabellen und Formeln vergibt LaTeX selbst. Ein Verweis nennt nur den Namen des Ziels. Kommt eine Abbildung dazu, stimmen alle Nummern nach dem nächsten Kompilieren wieder, und im PDF führt jeder Verweis per Klick zum Ziel. Ausführlich in \cref{sec:querverweise}.
+
+\begin{kurzbeispiel}{wisverweis}
+% >>> wisverweis
+Die Setzung zeigt \cref{fig:plot}.
+Die Messwerte dazu stehen in \cref{tab:csv}
+auf \cpageref{tab:csv}.
+% <<< wisverweis
+\end{kurzbeispiel}
+
+\section{Zitate}
+
+Im Quelltext steht für eine Quelle nur ihr Schlüssel aus der \texttt{.bib}-Datei. Den Beleg im Text und das Literaturverzeichnis setzt \texttt{biblatex} nach dem gewählten Zitierstil. Das Verzeichnis enthält die zitierten Quellen, ohne dass man es von Hand nachführt. Eine Quelle ohne Zitat käme nur mit \befehl{nocite} dazu. Ausführlich in \cref{ch:zitieren}.
+
+\begin{kurzbeispiel}{wiszitat}
+% >>> wiszitat
+\textcite[12]{Muster-2020-Lehrbuch}
+beschreibt das Verfahren.
+Es ist weit verbreitet
+\parencite{Beispiel-2022-Artikel}.
+% <<< wiszitat
+\end{kurzbeispiel}
+
+\section{Abkürzungen}
+
+Eine Abkürzung wird einmal erfasst. Beim ersten Vorkommen schreibt LaTeX sie aus, danach steht nur noch die Kurzform. Das Abkürzungsverzeichnis enthält nur, was im Text vorkommt. Ausführlich in \cref{sec:abkuerzungen}.
+
+\begin{kurzbeispiel}{wisabk}
+% >>> wisabk
+\gls{bim} verbindet Pläne und Daten.
+Mit \gls{bim} lassen sich Mengen
+direkt aus dem Modell ermitteln.
+% <<< wisabk
+\end{kurzbeispiel}
+
+\section{Einheiten und Zahlen}
+
+\texttt{siunitx} setzt Zahl und Einheit mit dem richtigen Abstand und ohne Zeilenumbruch dazwischen. Dezimalzeichen und Zifferngruppen folgen in der Vorlage der Sprache des Dokuments. Im Quelltext steht die Zahl ohne jede Formatierung. Die Werte sind erfunden. Ausführlich in \cref{sec:einheiten} und \cref{ch:fach}.
+
+\begin{kurzbeispiel}{wiseinheit}
+% >>> wiseinheit
+Die Setzung beträgt \qty{3.1}{\milli\metre},
+die Richtung \qty{123.4567}{\gon} und
+der Ostwert \qty{2611204.318}{\metre}.
+% <<< wiseinheit
+\end{kurzbeispiel}
+
+\section{Eigene Befehle}
+
+Als Empfehlung: Was mehrfach vorkommt, erhält einen eigenen Befehl. Der Text nennt dann, was gemeint ist, und die Schreibweise steht an einer einzigen Stelle in der Präambel. Sollen Vektoren später anders aussehen, genügt eine Änderung dort. Einen eigenen Befehl mit Argument zeigt \cref{tab:wert}.
+
+\begin{kurzbeispiel}{wisbefehl}
+% >>> wisbefehl
+Die Beobachtungen $\vektor{l}$ hängen
+über $\vektor{A}$ von den Unbekannten
+$\vektor{x}$ ab. Die Varianz der
+Gewichtseinheit ist $\varianz_0$.
+% <<< wisbefehl
+\end{kurzbeispiel}
+
+Die Befehle stehen in der Präambel:
+\quelltext[beispiele/praeambel_beispiele.tex]{befehlpraeambel}
+
+\section{Diagramme aus Daten}
+
+Ein Diagramm, das LaTeX aus einer Datei zeichnet, bleibt mit den Daten verbunden. Ändert sich ein Messwert, sind nach dem nächsten Kompilieren Diagramm und Tabelle aktuell, ohne Export und ohne Kopieren. Die Schrift ist dieselbe wie im Text. Ausführlich in \cref{ch:diagramme}.
+
+\begin{kurzbeispiel}{wisdaten}
+% >>> wisdaten
+\begin{tikzpicture}
+  \begin{axis}[width=\linewidth, height=4.2cm,
+      xlabel={Zeit (\unit{\day})},
+      ylabel={Setzung (\unit{\milli\metre})}]
+    \addplot[mark=*, blue!70!black]
+      table[col sep=comma, x=zeit, y=setzung]
+      {beispiele/daten/beispielmessreihe.csv};
+  \end{axis}
+\end{tikzpicture}
+% <<< wisdaten
+\end{kurzbeispiel}
+
+\section{Inhalt und Aussehen getrennt}
+
+Der Quelltext sagt, was etwas ist: eine Überschrift, eine Beschriftung, ein Fachbegriff. Wie es aussieht, legt die Präambel fest. Ein neues Aussehen betrifft deshalb alle Stellen gleichzeitig, ohne dass sich der Text ändert. Im Beispiel wird \befehl{begriff} für die zweite Zeile umdefiniert, in einer Arbeit geschieht das einmal in der Präambel. Mehr zu Hervorhebungen in \cref{ch:text}.
+
+\begin{kurzbeispiel}{wisform}
+% >>> wisform
+Ein \begriff{Fixpunkt} ist dauerhaft vermarkt.
+
+{\renewcommand{\begriff}[1]{\textbf{#1}}%
+Ein \begriff{Fixpunkt} ist dauerhaft vermarkt.}
+% <<< wisform
+\end{kurzbeispiel}
+
+\section{Reiner Text unter Versionsverwaltung}
+
+Eine \texttt{.tex}-Datei ist reiner Text. Programme zur Versionsverwaltung wie Git speichern bei jedem Commit den Stand aller Dateien und zeigen mit \texttt{git diff}, welche Zeilen sich geändert haben. Ältere Fassungen bleiben erhalten und lassen sich vergleichen. Die Ausgabe unten ist gekürzt. Wie solche Ausgaben gesetzt werden, zeigt \cref{sec:terminal}.
+
+\textbf{Empfehlung:} Im Quelltext einen Satz pro Zeile schreiben. Der Vergleich zeigt dann genau den geänderten Satz.
+
+\begin{lstlisting}[style=terminal]
+$ git diff --unified=0 kapitel3.tex
+@@ -12 +12 @@
+-Die Setzung beträgt \qty{3.0}{\milli\metre}.
++Die Setzung beträgt \qty{3.1}{\milli\metre}.
+\end{lstlisting}
+
+\section{Entwurf und Abgabe aus derselben Quelle}
+
+Kommentare und offene Punkte stehen im selben Quelltext wie die Arbeit. Ein Schalter in \texttt{main.tex} entscheidet, ob sie im PDF erscheinen. So entstehen Entwurf und Abgabe aus denselben Dateien, und vor der Abgabe muss nichts von Hand entfernt werden. Ausführlich in \cref{ch:entwurf}.
+
+\begin{kurzbeispiel}{wisentwurf}
+% >>> wisentwurf
+Die Messung dauerte zwei Tage.\ToDo{Datum prüfen}
+% <<< wisentwurf
+\end{kurzbeispiel}

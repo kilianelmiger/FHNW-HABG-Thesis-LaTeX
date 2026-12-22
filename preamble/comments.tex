@@ -1,0 +1,33 @@
+% !TeX root = ../main.tex
+% Kommentarbefehle für die Bearbeitung, zum Beispiel \ToDo{Quelle ergänzen}.
+% Optional mit Namen: \ToDo[Name]{Text}
+% Der Schalter showcomments in main.tex macht alle unsichtbar.
+
+% Die Pakete werden immer geladen, auch wenn der Schalter auf false steht.
+% Sonst bricht der nächste Lauf nach dem Umschalten ab, weil build/main.aux
+% noch Befehle von pdfcomment enthält.
+\usepackage{pdfcomment}  % Kommentare als Notiz im PDF
+\usepackage{pifont}      % Symbole im Text
+
+\makeatletter
+\iftoggle{showcomments}{%
+  % #1 Befehl, #2 Bezeichnung, #3 PDF-Symbol, #4 PDF-Farbe, #5 Textfarbe, #6 Zeichen
+  \newcommand{\newreviewcommand}[6]{%
+    \newcommand{#1}[2][]{%
+      {\parfillskip=0pt plus 1fil\relax % vermeidet Warnungen wegen parskip
+       \pdfcomment[icon=#3,color={#4},subject={#2},author={##1}]{##2}}%
+      \textcolor{#5}{\ding{#6}}}}%
+}{%
+  \newcommand{\newreviewcommand}[6]{%
+    \newcommand{#1}[2][]{\@bsphack\@esphack}}%
+}
+\makeatother
+
+\newreviewcommand{\Note}     {Note}     {Comment}{0 1 1}      {cyan}            {46}
+\newreviewcommand{\ToDo}     {ToDo}     {Note}   {1 1 0}      {orange}          {46}
+\newreviewcommand{\Fixme}    {FIXME}    {Key}    {1 0 0}      {red}             {46}
+\newreviewcommand{\Idea}     {Idea}     {Help}   {0.5 1 0.5}  {green!70!black}  {46}
+\newreviewcommand{\Question} {Question} {Help}   {1 0.8 0}    {yellow!70!black} {46}
+\newreviewcommand{\CheckNote}{Check}    {Check}  {0.8 0.8 0.8}{gray}            {46}
+\newreviewcommand{\Done}     {Done}     {Check}  {0 1 0}      {green}           {51}
+\newreviewcommand{\BibNote}  {Reference}{Insert} {0 0.7 1}    {blue!70!black}   {46}

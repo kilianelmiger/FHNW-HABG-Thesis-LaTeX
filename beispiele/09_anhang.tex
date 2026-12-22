@@ -1,0 +1,56 @@
+% !TeX root = ../beispiele.tex
+\renewcommand{\beispieldatei}{beispiele/09_anhang.tex}
+\chapter{Anhang}
+\label{ch:anhang}
+
+In der Vorlage beginnt jedes Anhangdokument mit \befehl{chapter} in \texttt{backmatter/anhang.tex} und erhält den nächsten Buchstaben.
+
+\section{Fremde PDF einbinden}
+\label{sec:pdf}
+
+Protokolle, Datenblätter oder Pläne liegen oft als PDF vor. \befehl{includepdf} übernimmt die Seiten unverändert. Mit \texttt{pagecommand=\{\}} bleiben Kopf- und Fusszeile der Arbeit sichtbar, die Seiten sind damit durchgehend nummeriert. \texttt{scale} verkleinert die Seite, damit sie nicht mit der Fusszeile zusammenstösst. Das Ergebnis folgt auf der nächsten Seite. Als Empfehlung: vor dem Einbinden klären, ob das Dokument veröffentlicht werden darf.
+\vorschauseite
+
+% >>> anhpdf
+\includepdf[
+  pages=1,         % pages=2-5 für einen Bereich, pages=- für alle Seiten
+  scale=0.8,
+  frame,           % dünner Rahmen um die Seite
+  pagecommand={}
+]{example-image-a4}
+% <<< anhpdf
+\quelltext{anhpdf}
+
+\paket{\texttt{pdfpages}, auskommentiert.}
+
+\section{Tabelle im Querformat}
+\label{sec:querformat}
+
+Hat eine Tabelle zu viele Spalten, dreht \texttt{landscape} die ganze Seite. PDF-Programme zeigen sie direkt richtig herum an, gedruckt liegt sie quer im Dokument. Die Umgebung beginnt immer eine neue Seite. Mit \texttt{longtable} darf die Tabelle auch über mehrere Seiten laufen. Das Ergebnis folgt auf der nächsten Seite.
+\vorschauseite
+
+% >>> anhquer
+\begin{landscape}
+\begin{longtable}{@{}l *{8}{S[table-format=3.3]}@{}}
+  \caption{Höhen von acht Punkten in Metern (erfunden)}
+  \label{tab:quer} \\
+  \toprule
+  Epoche & {P1} & {P2} & {P3} & {P4} & {P5} & {P6} & {P7} & {P8} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  Epoche & {P1} & {P2} & {P3} & {P4} & {P5} & {P6} & {P7} & {P8} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endlastfoot
+  Januar  & 431.204 & 431.377 & 432.015 & 432.480 & 430.992 & 431.150 & 431.608 & 432.101 \\
+  April   & 431.203 & 431.375 & 432.015 & 432.478 & 430.990 & 431.149 & 431.606 & 432.100 \\
+  Juli    & 431.201 & 431.374 & 432.014 & 432.477 & 430.989 & 431.147 & 431.605 & 432.098 \\
+  Oktober & 431.200 & 431.372 & 432.013 & 432.475 & 430.987 & 431.146 & 431.603 & 432.097 \\
+\end{longtable}
+\end{landscape}
+% <<< anhquer
+\quelltext{anhquer}
+
+\paket{Ergänzen: \befehl{usepackage\{pdflscape\}}. \texttt{longtable} ist bereits geladen.}

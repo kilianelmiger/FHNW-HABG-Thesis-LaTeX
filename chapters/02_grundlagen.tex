@@ -1,0 +1,63 @@
+% !TeX root = ../main.tex
+% Beispielkapitel: zeigt jedes Element einmal. Für die eigene Arbeit ersetzen.
+\chapter{\langtext{Grundlagen und Stand der Forschung}{Background and State of the Art}}
+\label{ch:grundlagen}
+
+\section{\langtext{Text, Zitat und Abkürzung}{Text, Citation and Abbreviation}}
+\label{sec:text}
+
+\langtext
+  {Dieses Kapitel zeigt die wichtigsten Elemente je einmal. Ein Beleg steht in Klammern \parencite{Muster-2020-Lehrbuch} oder im Satz, zum Beispiel bei \textcite{Beispiel-2022-Artikel}. Eine Abkürzung wie \gls{fhnw} erscheint beim ersten Mal ausgeschrieben, danach nur noch kurz: \gls{fhnw}. Ebenso der \gls{mse}.}
+  {This chapter shows the main elements once each. A source is cited in parentheses \parencite{Muster-2020-Lehrbuch} or within the sentence, for example by \textcite{Beispiel-2022-Artikel}. An abbreviation such as \gls{fhnw} is written out the first time and shortened afterwards: \gls{fhnw}. The same applies to \gls{mse}.}%
+\ToDo{\langtext{Beispiel für einen Kommentar}{Example of a comment}}
+
+\section{\langtext{Formel mit Einheiten}{Equation with Units}}
+\label{sec:formel}
+
+\langtext
+  {Die mittlere Geschwindigkeit $v$ folgt aus der Strecke $s$ und der Zeit $t$:}
+  {The mean speed $v$ follows from the distance $s$ and the time $t$:}
+\begin{equation}
+  v = \frac{s}{t} = \frac{\qty{12.5}{\metre}}{\qty{2.5}{\second}} = \qty{5.0}{\metre\per\second}
+  \label{eq:geschwindigkeit}
+\end{equation}
+
+\section{\langtext{Abbildung und Tabelle}{Figure and Table}}
+\label{sec:abbildung}
+
+\langtext
+  {Querverweise setzt \texttt{\textbackslash cref} samt Bezeichnung: \cref{eq:geschwindigkeit}, \cref{fig:beispiel}, \cref{tab:beispiel} und \cref{sec:code}.}
+  {Cross-references including their label are set with \texttt{\textbackslash cref}: \cref{eq:geschwindigkeit}, \cref{fig:beispiel}, \cref{tab:beispiel} and \cref{sec:code}.}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{figures/beispiel_abbildung}
+  \caption{\langtext{Strecke in Funktion der Zeit}{Distance as a function of time}}
+  \label{fig:beispiel}
+\end{figure}
+
+\input{tables/beispiel_tabelle}
+
+\section{\langtext{Codeauszug}{Code Listing}}
+\label{sec:code}
+
+\langtext
+  {\Cref{lst:direkt} steht direkt im Text, \cref{lst:beispiel} wird aus einer Datei gelesen.}
+  {\Cref{lst:direkt} is typed directly in the text, \cref{lst:beispiel} is read from a file.}
+
+\begin{lstlisting}[language=Python,
+  caption={\langtext{Direkt eingegebener Code}{Code typed directly}},
+  label={lst:direkt}]
+# Strecke und Zeit für die Übung (Grössen in Metern und Sekunden)
+strecke = 12.5
+zeit = 2.5  # ungefähr gemessen
+\end{lstlisting}
+
+\codefile[language=Python,
+  caption={\langtext{Berechnung der mittleren Geschwindigkeit}{Calculation of the mean speed}},
+  label={lst:beispiel}]{code/beispiel.py}
+
+\subsection{\langtext{Dritte Gliederungsebene}{Third Heading Level}}
+\label{subsec:ebene}
+
+\langtext{Tiefer als bis zu dieser Ebene wird nicht nummeriert.}{Headings below this level are not numbered.}

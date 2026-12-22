@@ -1,0 +1,68 @@
+% !TeX document-id = {f7816fdc-0fac-427a-96e7-f21c927dc611}
+% !TeX TS-program = latexmk
+% !TeX TXS-program:compile = txs:///latexmk
+% !TeX encoding = UTF-8
+% !TeX spellcheck = de_CH
+%
+% Hauptdatei: nur Schalter und Reihenfolge der Teile.
+% Angaben zur Arbeit und Sprachwahl stehen in metadata.tex.
+\documentclass[
+  a4paper,
+  11pt,
+  parskip=half,
+  numbers=noenddot,   % Kapitelnummern ohne Punkt am Schluss
+  listof=totoc,       % Abbildungs- und Tabellenverzeichnis im Inhaltsverzeichnis
+  bibliography=totoc  % Literaturverzeichnis im Inhaltsverzeichnis
+]{scrreprt}
+\usepackage{etoolbox} % Schalter (Toggles) und Fallunterscheidungen
+
+% ---------------------------------------------------------------- Schalter
+% true = ein, false = aus
+\newtoggle{showsubtitle}      \settoggle{showsubtitle}{true}      % Untertitel auf Titelseite und im Impressum
+\newtoggle{showmselogo}       \settoggle{showmselogo}{true}       % MSE-Logo auf der Titelseite
+\newtoggle{showabstract}      \settoggle{showabstract}{true}      % zweite Zusammenfassung in der anderen Sprache
+\newtoggle{showthanks}        \settoggle{showthanks}{true}        % Dank
+\newtoggle{showabbreviations} \settoggle{showabbreviations}{true} % Abkürzungsverzeichnis
+\newtoggle{showaids}          \settoggle{showaids}{false}         % Anhang «Verwendete Hilfsmittel»
+\newtoggle{showcomments}      \settoggle{showcomments}{true}      % Kommentarbefehle sichtbar, für die Abgabe auf false
+
+% --------------------------------------------------------------- Präambel
+\input{metadata}
+\input{preamble/packages}
+\input{preamble/language}
+\input{preamble/layout}
+\input{preamble/bibliography}
+\input{preamble/macros}
+\input{preamble/comments}
+\input{frontmatter/abkuerzungen} % Einträge, das Verzeichnis folgt unten
+
+\begin{document}
+
+% --------------------------------------------- Vorspann, römische Seitenzahlen
+\startfrontmatter
+\input{frontmatter/titlepage}
+\input{frontmatter/imprint}
+\printsummaries               % Zusammenfassung und Abstract
+\iftoggle{showthanks}{\input{frontmatter/dank}}{}
+\tableofcontents
+\input{frontmatter/parameterverzeichnis}
+\iftoggle{showabbreviations}{\printabbreviations}{}
+
+% -------------------------------------------- Hauptteil, arabische Seitenzahlen
+\startmainmatter
+\input{chapters/01_einleitung}
+\input{chapters/02_grundlagen}
+\input{chapters/03_methodik}
+\input{chapters/04_resultate}
+\input{chapters/05_diskussion}
+\input{chapters/06_fazit}
+
+% ------------------------------- Abspann, römische Seitenzahlen laufen weiter
+\startbackmatter
+\input{backmatter/verzeichnisse}
+\appendix
+\input{backmatter/anhang}
+\iftoggle{showaids}{\input{backmatter/hilfsmittel}}{}
+\input{backmatter/redlichkeitserklaerung}
+
+\end{document}

@@ -1,0 +1,18 @@
+# Hilfsdateien
+build/
+*.synctex.gz
+*.synctex(busy)
+*.aux
+*.log
+
+# Ergebnis, lässt sich jederzeit neu erzeugen
+/main.pdf
+
+# Editoren und Betriebssystem
+*~
+*.bak
+.DS_Store
+Thumbs.db
+.claude/
+/main.bbl
+/main.blg

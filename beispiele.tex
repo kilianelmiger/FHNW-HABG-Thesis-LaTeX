@@ -1,0 +1,66 @@
+% !TeX TS-program = latexmk
+% !TeX TXS-program:compile = txs:///latexmk
+% !TeX encoding = UTF-8
+% !TeX spellcheck = de_CH
+%
+% Beispielsammlung zur Vorlage. Kompilieren mit: latexmk beispiele.tex
+% Die eigene Arbeit braucht diese Datei und den Ordner beispiele/ nicht.
+\documentclass[
+  a4paper,
+  11pt,
+  parskip=half,
+  numbers=noenddot,
+  listof=totoc,
+  bibliography=totoc
+]{scrreprt}
+\usepackage{etoolbox} % Schalter (Toggles) und Fallunterscheidungen
+
+% ---------------------------- Schalter, welche die Präambel der Vorlage erwartet
+\newtoggle{showabbreviations} \settoggle{showabbreviations}{true}
+\newtoggle{showcomments}      \settoggle{showcomments}{true}
+
+% --------------------------------------------------------------- Präambel
+\input{metadata}
+% Die Sammlung ist immer deutsch und verwendet immer die Beispielliteratur.
+\renewcommand{\doclanguage}{ngerman}
+\renewcommand{\bibfile}{bib/beispiel.bib}
+\renewcommand{\thesistitle}{Beispielsammlung zur LaTeX-Vorlage}
+\renewcommand{\authorname}{}
+
+\input{beispiele/pakete_beispiele} % vor den Paketen der Vorlage, damit hyperref und cleveref zuletzt kommen
+\input{preamble/packages}
+\input{preamble/language}
+\input{preamble/layout}
+\input{preamble/bibliography}
+\input{preamble/macros}
+\input{preamble/comments}
+\input{beispiele/abkuerzungen_beispiele}
+\input{beispiele/befehle_beispiele}
+\input{beispiele/praeambel_beispiele}
+\ifoot*{Beispielsammlung zur LaTeX-Vorlage}
+% Festes Datum in den PDF-Notizen, damit das PDF bei gleichem Inhalt gleich bleibt
+% (nötig für die Bildübersicht, siehe befehle_beispiele.tex)
+\pdfcommentsetup{date={D:20260101000000}}
+\hypersetup{pdfsubject={Beispiele mit Quelltext},pdfkeywords={}}
+
+\begin{document}
+
+\input{beispiele/00_einleitung}
+\input{beispiele/10_wissenschaftlich}
+\input{beispiele/11_text}
+\input{beispiele/01_abbildungen}
+\input{beispiele/02_tabellen}
+\input{beispiele/03_formeln}
+\input{beispiele/04_diagramme}
+\input{beispiele/13_schemata}
+\input{beispiele/05_code}
+\input{beispiele/14_fachspezifisch}
+\input{beispiele/06_zitieren}
+\input{beispiele/07_verweise}
+\input{beispiele/08_entwurf}
+\input{beispiele/09_anhang}
+
+\printabbreviations
+\printbibliography[title={\namebibliography}]
+
+\end{document}

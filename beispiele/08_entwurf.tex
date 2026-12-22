@@ -1,0 +1,55 @@
+% !TeX root = ../beispiele.tex
+\renewcommand{\beispieldatei}{beispiele/08_entwurf.tex}
+\chapter{Arbeiten im Entwurf}
+\label{ch:entwurf}
+
+\section{Kommentare im PDF}
+
+Offene Punkte lassen sich direkt an der betreffenden Stelle festhalten. Im PDF erscheint ein farbiges Zeichen mit einer Notiz. Ob und wie die Notiz angezeigt wird, hängt vom PDF-Programm ab. Das Notizsymbol kann den Text dahinter verdecken. In eckigen Klammern kann der Name der Person stehen, die den Kommentar schreibt.
+
+\ergebnis
+% >>> entwkommentar
+Die Messung dauerte zwei Tage.\ToDo{Datum ergänzen}
+
+Die Temperatur blieb konstant.\Question[Betreuung]{Wie wurde das geprüft?}
+
+Der Wert stammt aus einem Lehrbuch.\BibNote{Quelle fehlt noch}
+
+Die Abbildung ist angepasst.\Done{Beschriftung korrigiert}
+% <<< entwkommentar
+\quelltext{entwkommentar}
+
+Weitere Befehle sind \befehl{Note}, \befehl{Fixme}, \befehl{Idea} und \befehl{CheckNote}. Sie sind in \texttt{preamble/comments.tex} definiert.
+
+\paket{\texttt{pdfcomment} und \texttt{pifont}. Die Vorlage lädt beide immer, auch wenn der Schalter \texttt{showcomments} auf \texttt{false} steht. Sonst bricht der erste Lauf nach dem Umschalten ab.}
+
+\section{Teile ein- und ausschalten}
+
+Die Schalter in \texttt{main.tex} steuern, welche Teile im Dokument erscheinen. \texttt{true} schaltet ein, \texttt{false} schaltet aus. Der Text bleibt dabei erhalten. Vor der Abgabe gehört \texttt{showcomments} auf \texttt{false}, dann verschwinden alle Kommentare aus dem PDF.
+
+% Zeilennummern nachführen, falls sich main.tex ändert
+\vorschaustart
+\quellzeilen{21}{27}{main.tex}
+\vorschauende
+
+\paket{\texttt{etoolbox}, bereits geladen.}
+
+\section{Untertitel und Sprache umstellen}
+
+Der Untertitel eignet sich, um eine Fassung zu kennzeichnen, zum Beispiel als Forschungsplan. Sein Text steht in \texttt{metadata.tex}, der Schalter \texttt{showsubtitle} blendet ihn ein oder aus. Ebenfalls in \texttt{metadata.tex} steht die Sprache. Mit \texttt{british} statt \texttt{ngerman} wechseln Überschriften, Silbentrennung, Anführungszeichen und Dezimalzeichen auf Englisch.
+
+% Zeilennummern nachführen, falls sich metadata.tex ändert
+\vorschaustart
+\quellzeilen{6}{6}{metadata.tex}
+\quellzeilen{14}{14}{metadata.tex}
+\vorschauende
+
+\befehl{langtext} wählt zwischen einem deutschen und einem englischen Text. In der eigenen Arbeit braucht es das nur, wenn das Dokument in beiden Sprachen erscheinen soll:
+
+\ergebnis
+% >>> entwsprache
+\langtext{Dieser Satz steht auf Deutsch.}{This sentence is in English.}
+% <<< entwsprache
+\quelltext{entwsprache}
+
+\paket{\texttt{babel}, bereits geladen. \befehl{langtext} ist in \texttt{preamble/packages.tex} definiert.}
