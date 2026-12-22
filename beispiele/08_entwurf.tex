@@ -29,10 +29,38 @@ Die Schalter in \texttt{main.tex} steuern, welche Teile im Dokument erscheinen. 
 
 % Zeilennummern nachführen, falls sich main.tex ändert
 \vorschaustart
-\quellzeilen{21}{27}{main.tex}
+\quellzeilen{21}{28}{main.tex}
 \vorschauende
 
 \paket{\texttt{etoolbox}, bereits geladen.}
+
+\section{Entwurfsmodus}
+
+Steht \texttt{draftmode} in \texttt{main.tex} auf \texttt{true}, erscheinen in der Standardeinstellung alle Bilder nur als Rahmen mit Dateiname, gleich gross wie das Bild. Was der Entwurfsmodus sonst noch bewirkt, legen die sechs Unterschalter in \texttt{preamble/draft.tex} fest, zum Beispiel einen Balken am Rand bei zu langen Zeilen oder einen Vermerk «Entwurf» auf jeder Seite. Für die Abgabe gehört \texttt{draftmode} auf \texttt{false}.
+
+% Links das Bild, rechts dasselbe Bild so, wie es draftimages zeigt.
+% Die Option draft gilt nur für dieses eine Bild, die Sammlung selbst
+% läuft nicht im Entwurfsmodus.
+\ergebnis[6cm]
+\begin{center}
+  \begin{minipage}[t]{0.42\textwidth}
+    \centering
+    \includegraphics[width=0.8\linewidth]{example-image-a}\par
+    \footnotesize\texttt{draftmode} auf \texttt{false}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.42\textwidth}
+    \centering
+    \includegraphics[draft,width=0.8\linewidth]{example-image-a}\par
+    \footnotesize\texttt{draftmode} auf \texttt{true}
+  \end{minipage}
+\end{center}
+\vorschauende
+
+% Zeilennummern nachführen, falls sich main.tex oder preamble/draft.tex ändert
+\quellzeilen{28}{28}{main.tex}
+\quellzeilen{7}{12}{preamble/draft.tex}
+
+\paket{\texttt{graphicx} und \texttt{etoolbox}, beide bereits geladen.}
 
 \section{Untertitel und Sprache umstellen}
 

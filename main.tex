@@ -25,9 +25,11 @@
 \newtoggle{showabbreviations} \settoggle{showabbreviations}{true} % Abkürzungsverzeichnis
 \newtoggle{showaids}          \settoggle{showaids}{false}         % Anhang «Verwendete Hilfsmittel»
 \newtoggle{showcomments}      \settoggle{showcomments}{true}      % Kommentarbefehle sichtbar, für die Abgabe auf false
+\newtoggle{draftmode}         \settoggle{draftmode}{false}        % Entwurfsmodus, Einstellungen in preamble/draft.tex, für die Abgabe auf false
 
 % --------------------------------------------------------------- Präambel
 \input{metadata}
+\input{preamble/draft}     % Entwurfsmodus, muss vor packages stehen
 \input{preamble/packages}
 \input{preamble/language}
 \input{preamble/layout}

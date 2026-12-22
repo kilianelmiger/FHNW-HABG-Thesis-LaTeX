@@ -1,0 +1,28 @@
+% !TeX root = ../main.tex
+% Entwurfsmodus: Hilfen während des Schreibens.
+% Ein- und ausgeschaltet wird er mit dem Schalter draftmode in main.tex.
+% Hier stellst du ein, was er bewirkt. true = ein, false = aus.
+% Steht draftmode auf false, hat diese Datei keine Wirkung.
+
+\newtoggle{draftimages}    \settoggle{draftimages}{true}     % Bilder nur als Rahmen mit Dateiname, gleich gross wie das Bild
+\newtoggle{draftoverfull}  \settoggle{draftoverfull}{false}  % schwarzer Balken am Rand bei zu langen Zeilen
+\newtoggle{draftmark}      \settoggle{draftmark}{false}      % Vermerk «Entwurf» mit Datum oben auf jeder Seite
+\newtoggle{draftcode}      \settoggle{draftcode}{false}      % Codeauszüge nur mit Beschriftung, ohne Code, Seitenumbrüche können sich verschieben
+\newtoggle{draftlinks}     \settoggle{draftlinks}{false}     % keine anklickbaren Verweise, keine Lesezeichen, keine PDF-Angaben wie Titel und Autor
+\newtoggle{draftmicrotype} \settoggle{draftmicrotype}{false} % kein Randausgleich, Zeilen- und Seitenumbrüche können sich verschieben
+
+% ------------------------------------------------- ab hier nichts einstellen
+\iftoggle{draftmode}{%
+  \iftoggle{draftcode}{\PassOptionsToPackage{draft}{listings}}{}%
+  \iftoggle{draftlinks}{\PassOptionsToPackage{draft}{hyperref}\PassOptionsToPackage{draft}{bookmark}}{}%
+  \iftoggle{draftmicrotype}{\PassOptionsToPackage{draft}{microtype}}{}%
+  \AtEndPreamble{%
+    \iftoggle{draftimages}{\setkeys{Gin}{draft=true}}{}%
+    \iftoggle{draftoverfull}{\setlength{\overfullrule}{5pt}}{}%
+    \iftoggle{draftmark}{%
+      \DeclareNewLayer[foreground,align=tl,hoffset=0pt,voffset=6mm,width=\paperwidth,height=5mm,
+        contents={\makebox[\layerwidth][c]{\sffamily\footnotesize\color{red}%
+          \langtext{Entwurf}{Draft}, \today}}]{draftmark}%
+      \AddLayersToPageStyle{@everystyle@}{draftmark}}{}%
+  }%
+}{}

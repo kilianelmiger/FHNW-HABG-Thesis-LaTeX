@@ -5,7 +5,7 @@ Diese Vorlage ist inoffiziell und stammt von Studierenden. Sie ist kein Angebot 
 ## Was du bekommst
 
 - **Die Vorlage:** Titelseite, Impressum, Verzeichnisse, Seitenzählung, Literaturverzeichnis nach APA, Deutsch oder Englisch. Du füllst den Inhalt ein.
-- **Die Beispielsammlung `beispiele.pdf`:** 82 Beispiele zu Abbildungen, Tabellen, Formeln, Diagrammen, Code, Zitaten und mehr, jedes mit Ergebnis und Quelltext zum Kopieren. Auf den ersten Seiten zeigt eine Bildübersicht alle Beispiele auf einen Blick. Die Quelltexte liegen in `beispiele/`.
+- **Die Beispielsammlung `beispiele.pdf`:** 83 Beispiele zu Abbildungen, Tabellen, Formeln, Diagrammen, Code, Zitaten und mehr, jedes mit Ergebnis und Quelltext zum Kopieren. Auf den ersten Seiten zeigt eine Bildübersicht alle Beispiele auf einen Blick. Die Quelltexte liegen in `beispiele/`.
 - **Das Wiki:** Installation, TeXstudio, Zotero, Git, häufige Fehler und eine Abgabecheckliste.
 
 ## Getestet mit
@@ -16,7 +16,7 @@ Windows und macOS sind nicht getestet.
 
 ## Schnellstart
 
-1. **Installieren:** TeX Live mit pdfLaTeX, biber und latexmk sowie einen Editor, zum Beispiel TeXstudio. Die Schritte stehen im Wiki unter «Installation».
+1. **Installieren:** [TeX Live](https://tug.org/texlive/) mit pdfLaTeX, biber und latexmk sowie einen Editor, zum Beispiel TeXstudio. Die Schritte stehen im Wiki unter «Installation».
 2. **Vorlage holen:** Das Repository verwendet das Git-Objektformat SHA-256. Zum Klonen brauchst du eine aktuelle Git-Version, laut GitHub mindestens Git 2.30. Ohne Git geht es auch: «Code», dann «Download ZIP».
 3. **Erster Probelauf, bevor du etwas änderst:** im Ordner der Vorlage `latexmk` aufrufen, oder in TeXstudio `main.tex` öffnen und «Kompilieren» drücken. Danach liegt `main.pdf` neben `main.tex`. Klappt das, funktioniert deine Installation. Ein Fehler danach liegt an deiner Änderung.
 4. **Eigene Angaben:** Titel, Namen und Sprache in `metadata.tex` eintragen (`\doclanguage` ist `ngerman` oder `british`). Teile in `main.tex` ein- oder ausschalten.
@@ -25,8 +25,6 @@ Windows und macOS sind nicht getestet.
 Das PDF liegt neben `main.tex`, alle Hilfsdateien liegen in `build/`. Mit `latexmk -C` räumst du auf.
 
 **TeXstudio** fragt beim ersten Kompilieren, ob das Dokument den Befehl durch latexmk ersetzen darf. Antworte mit «Ja», und zwar nur für dieses Dokument, nicht für alle Dokumente.
-
-**Windows mit MiKTeX** (nicht getestet): latexmk braucht zusätzlich eine Installation von Perl. TeX Live bringt Perl mit. Siehe die Installationsanleitung von latexmk: <https://tug.ctan.org/support/latexmk/INSTALL>.
 
 **Beispielsammlung selbst kompilieren:** `latexmk beispiele.tex`. Der erste Lauf dauert einige Minuten.
 
@@ -56,7 +54,7 @@ Gib einem KI-Werkzeug `preamble/packages.tex` und das passende Beispiel aus `bei
 |---|---|
 | `main.tex` | Schalter und Reihenfolge der Teile |
 | `metadata.tex` | Titel, Personen, Rollen, Institution, Sprache, Literaturdatei |
-| `preamble/` | Pakete, Layout, feste Texte, Literatur, eigene Befehle, Kommentare |
+| `preamble/` | Entwurfsmodus, Pakete, Layout, feste Texte, Literatur, eigene Befehle, Kommentare |
 | `frontmatter/` | Titelseite, Impressum, Zusammenfassung, Abstract, Dank, Parameter, Abkürzungen |
 | `chapters/` | Kapitel. `02_grundlagen.tex` zeigt alle Elemente je einmal |
 | `backmatter/` | Verzeichnisse, Anhang, Hilfsmittel, Redlichkeitserklärung |
@@ -74,8 +72,24 @@ Gib einem KI-Werkzeug `preamble/packages.tex` und das passende Beispiel aus `bei
 | `showabbreviations` | Abkürzungsverzeichnis | ein |
 | `showaids` | Anhang «Verwendete Hilfsmittel» | aus |
 | `showcomments` | Kommentarbefehle sichtbar | ein |
+| `draftmode` | Entwurfsmodus, Einstellungen in `preamble/draft.tex` | aus |
 
-**Vor der Abgabe:** `showcomments` auf `false` stellen. Die ganze Liste steht im Wiki unter «Abgabecheckliste».
+### Entwurfsmodus
+
+Mit `draftmode` auf `true` gelten die Unterschalter in `preamble/draft.tex`. Steht `draftmode` auf `false`, haben sie keine Wirkung.
+
+| Unterschalter | Wirkung | Standard |
+|---|---|---|
+| `draftimages` | Bilder nur als Rahmen mit Dateiname, gleich gross wie das Bild | ein |
+| `draftoverfull` | schwarzer Balken am Rand bei zu langen Zeilen | aus |
+| `draftmark` | Vermerk «Entwurf» mit Datum oben auf jeder Seite | aus |
+| `draftcode` | Codeauszüge nur mit Beschriftung, ohne Code. Seitenumbrüche können sich verschieben | aus |
+| `draftlinks` | keine anklickbaren Verweise, keine Lesezeichen, keine PDF-Angaben wie Titel und Autor | aus |
+| `draftmicrotype` | kein Randausgleich. Zeilen- und Seitenumbrüche können sich verschieben | aus |
+
+Mit `draftlinks` meldet das Log zusätzlich zweimal «Draft mode on». Das ist gewollt.
+
+**Vor der Abgabe:** `showcomments` und `draftmode` auf `false` stellen. Die ganze Liste steht im Wiki unter «Abgabecheckliste».
 
 ## Häufige Anpassungen
 
